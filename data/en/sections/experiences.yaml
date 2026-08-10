@@ -11,96 +11,117 @@ section:
 # Your experiences
 experiences:
   - company:
-      name: Fujitsu
-      url: "https://www.fujitsu.com"
-      location: Taguig Metro Manila 
+      name: Solutions Resource
+      url: "https://www.solutionsresource.com"
+      location: Seattle, WA, USA (Remote)
       # company overview
-      overview: Fujitsu is the leading Japanese global information and communication technology (ICT) company, offering a full range of technology products, solutions and services. We use our experience and the power of ICT to shape the future of society with our customers. Fujitsu people support customers in more than 100 countries.
+      overview: "Since establishment in 2001, Solutions Resource has served an array of organizations globally. Our secret to success – having a team that is driven to innovate and empowered to be agile."
     positions:
-      - designation: Application Developer Analyst
-        start: Dec. 2020
+      - designation: Software Development Engineer III — Bountiply, a multi-tenant SaaS platform
+        start: Jan. 2023
         # don't provide end date if you are currently working there. It will be replaced by "Present"
-        # end: Dec 2020
-        # give some points about what was your responsibilities at the company.
         responsibilities:
-          - Follows established PTS processes / systems creation to be aligned with the technical documentation needed for test and build preparation.
-          - Works within or under guidance from the project manager on implementation and supporting identification of the shortcomings of implemented technical designs to meet service delivery requirements.
-          - Provides assistance to leads in PTS reviews to lessen the workload.
+          - "Designs and builds RESTful web services and microservices in Java 17 and Spring Boot with Spring Data, JPA and Hibernate behind a Spring Cloud Gateway — defining service boundaries, API contracts and versioning, and the OpenAPI documentation front-end and partner teams build against, for a platform serving multiple merchant tenants with isolated data and configuration."
+          - "Builds, ships and supports production backend services in Node.js and TypeScript on the same platform — designing REST endpoints and integrations, modeling the relational data behind them, and covering the work with unit and integration tests through to production release and ongoing support."
+          - "Develops the front end in React, Redux and TypeScript against those same APIs — component-driven screens, client-side state management, and the review workflows that non-technical users work in daily."
+          - "Integrated the PayPal Payments API into the Spring Boot backend with OAuth2, webhook signature validation, idempotency keys on every mutating call and full audit logging — so repeated and out-of-order callbacks settle correctly against a single financial record and a replayed callback cannot double-charge a customer."
+          - "Built a generative-AI appraisal service on AWS Bedrock with Anthropic Claude, combining multi-modal inference and a retrieval-augmented pipeline with iterative prompt engineering to produce trader-level jewelry valuations from non-invasive metal-concentration readings — carried from a broadly defined problem statement through prototype and stakeholder demo into a deployed customer-facing service."
+          - "Built an AWS Textract document ingestion and extraction pipeline that reads receipt and invoice documents at volume, normalizes structured fields, scores field-level confidence and routes only low-confidence values to a React human-review UI — removing manual data entry that had previously been done by hand, while raising accuracy."
+          - "Built a full-stack support portal (React dashboard over Spring Boot) on the Zendesk REST API and webhooks with email and SMS notification workflows, automating ticket handling end to end and giving the support team visibility into open work."
+          - "Optimizes application and JVM performance — profiling memory and garbage-collection behavior under load — and diagnoses production issues through CloudWatch metrics, alarms and service logs: reproducing reported failures, reworking joins and subqueries, correcting indexes, reading execution plans and tuning JPA fetch strategies to remove N+1 queries as data volume and tenant count grew."
+          - "Owns the Maven, Jenkins and GitLab CI pipelines that build, run the JUnit and Mockito suites and deploy containerized services to AWS through ECR and ECS across Dev, Staging and Production; leads pull-request review against agreed patterns and holds automated test coverage and deployment documentation as the team's definition of done."
+          - "Uses AI-assisted development daily for code generation, unit-test generation and code-review support, and set the team convention that generated code ships only after human review and passing tests."
+          - "Works as the remote engineer on a distributed team — takes work from request to production without day-to-day supervision, mentors developers on design and testing standards, and works directly with non-engineering stakeholders to turn imprecise requirements into working software."
+
+  - company:
+      name: Fujitsu WeServ (WeServ Systems International Inc.)
+      url: "https://www.fujitsu.com"
+      location: Tokyo, Japan
+      overview: "Fujitsu is the leading Japanese global information and communication technology (ICT) company, offering a full range of technology products, solutions and services. Delivered from the Philippines Global Delivery Center to Fujitsu Japan."
+    positions:
+      - designation: Application System Engineer / Consultant
+        start: Dec. 2020
+        end: Jan. 2025
+        responsibilities:
+          - "Diagnosed and resolved production incidents on NHK's mission-critical digital-TV (CPE) broadcast platform — analyzing application logs, system messages, running processes and resource utilization in a Linux / RHEL environment to isolate root cause and restore service on a national broadcast system where downtime was not an option."
+          - "Vetted code and kernel-level changes across RHEL 8.2 to 8.10 upgrades, assessing the impact of operating-system changes on application behavior before release so the infrastructure stayed current without disrupting daily operations."
+          - "Built a centralized, scheduled GUI regression-testing tool in ReactJS with UWSC automation and screenshot capture, replacing an ad-hoc manual validation process and standardizing release verification across the delivery organization."
+          - "Co-led and mentored a team of junior developers for NTT DOCOMO — assigning, prioritizing and reviewing work, automating regression scripts for Automated Network Logging (ANL), and analyzing results to ensure stable, compliant releases within a global delivery model spanning Japan and offshore teams."
+          - "Client engagement — NTT DOCOMO (Aug 2021 – Jan 2025): internal proprietary application handling customer data, services and account information. Java, Oracle SQL, batch scripting and VBA macros. Developer and co-lead: assisted junior developers, performed QA execution of integrated ANL features and reported issues back to assigned developers."
+          - "Client engagement — Sony Bank FBaaS (Dec 2020 – May 2021): cloud service providing a core digital banking system for Sony Bank in Japan. ReactJS, Redux, TypeScript, Git. Followed the established PTS process for technical documentation, test and build preparation, and supported leads in PTS design reviews."
 
   - company:
       name: Accenture
       url: "https://www.accenture.com"
-      location: Mandaluyong Metro Manila
-      overview: Accenture Strategy provides business strategy, technology strategy and operations strategy services. Consulting provides technology, business and management consulting. This includes business process outsourcing, IT services, cloud services, managed operations and security.
+      location: Mandaluyong City, Philippines
+      overview: "Accenture Strategy provides business strategy, technology strategy and operations strategy services. Consulting provides technology, business and management consulting. This includes business process outsourcing, IT services, cloud services, managed operations and security."
     positions:
-      - designation: Senior Software Engineer
+      - designation: Senior Software Engineer — Financial Services
         start: Nov. 2015
-        end: July 2020
+        end: Mar. 2020
         responsibilities:
-          - Develop software solutions by studying information needs; conferring with users; studying systems flow, data usage and work processes; investigating problem areas; following the software development lifecycle.
-          - Determine operational feasibility by evaluating analysis, problem definition, requirements, solution development and proposed solutions.
-          - Document and demonstrate solutions by developing documentation, flowcharts, layouts, diagrams, charts, code comments and clear code.
-          - Prepare and install solutions by determining and designing system specifications, standards and programming.
-          
+          - "Advanced Technology Centers Philippines, Financial Services / Banking. Ladder titles held: Software Engineer Analyst, Application Development Analyst, Application Developer Senior Analyst."
+          - "Delivered global system-integration programs for international banking, wealth and payments institutions across Australia, Germany and South Africa — National Australia Bank, Macquarie Group, Discovery and EQUENS Worldline — building and enhancing enterprise Java and Spring applications to the security, audit, access-control and release standards those institutions require."
+          - "Worked from existing systems, stored procedures and batch-job behavior to recover business rules nobody had documented, then re-expressed them as maintainable Java services integrating between core banking systems over Oracle databases."
+          - "Diagnosed and remediated production defects — reproducing issues, tracing root cause, implementing fixes in production and reporting status daily to onshore architects and client stakeholders across multiple time zones in JIRA-tracked Agile delivery."
+          - "Built and maintained automated regression suites in Selenium WebDriver, Cucumber and JUnit, configured REST API test cases in Postman and SOAP UI, prepared test data for large integration releases and executed SIT-phase test cases with daily status reporting — reducing the manual effort required to verify each deployment."
+          - "Prepared and reviewed technical documents and colleagues' designs before build, and assisted the QA team in validating bug fixes and patches."
+          - "Client engagement — Macquarie Group, MBL BFS Wealth Management Offshore, Australia (Jul 2019 – Mar 2020): application support for a legacy wealth-platform database in preparation for AWS cloud migration. Resolved production tickets requiring Korn shell script and stored-procedure updates, extracted database queries for delivery teams, handled out-of-sync database records affected by the migration and delivered daily task reports."
+          - "Client engagement — Discovery Holdings, DSY Personal Lines Insurance, South Africa (Oct 2018 – Jul 2019): insurance portal enhancement for individual items at category level. Java proprietary framework, Hibernate, Oracle SQL, JSP. Back-end developer: co-designed the technical documentation for multiple-date-of-commencement functionality, developed and enhanced functionality from business specifications and supported code refactoring and bug fixes."
+          - "Client engagement — National Australia Bank, Project Koala, Australia (Nov 2017 – Oct 2018): functional test automation for a banking application. Java, JUnit, Selenium, Cucumber, Jenkins. Quality engineer: maintained the keyword-driven Selenium automation framework and its Cucumber feature files and data sheets, configured XML/JSON REST API tests in Postman, ran SIT-phase execution and practiced Agile sprint planning with onshore team members."
+          - "Client engagement — EQUENS Worldline, Germany / Europe (Nov 2015 – Nov 2017): banking clearing house handling bank-to-bank transactions. Front-end developer on Java and AngularJS 1.6: developed functional banking modules to technical specification, prepared and reviewed colleagues' technical documents before build, communicated with the onshore team to resolve specification discrepancies before they became defects, implemented application fixes in production and assisted QA in validating fixes and patches."
+
   - company:
       name: Solutions Resource
       url: "https://www.solutionsresource.com"
-      location: Quezon City Metro Manila
-      overview: Since establishment in 2001, Solutions Resource has served an array of organizations globally. Our secret to success – having a team that is driven to innovate and empowered to be agile.
+      location: Quezon City, Philippines
+      overview: "Since establishment in 2001, Solutions Resource has served an array of organizations globally. Our secret to success – having a team that is driven to innovate and empowered to be agile."
     positions:
-      - designation: Full Stack Developer
-        start: Apr. 2013
+      - designation: Full Stack Developer (progressed from Web Developer Trainee and Junior Software Engineer)
+        start: Dec. 2012
         end: June 2015
         responsibilities:
-          - Communicated with end users and client to ensure the business requirements are met and also for requirement gathering.
-          - Developed across all layers of J2EE application (front-end, back-end and database) for logistics system.
-          - Designed and prepared reports using Pentaho. Also performed integration of reports into the system.
-          - Had input for the technical documentation of the system.
-          - Resolved technical and application issues found by software testers.
+          - "Developed a logistics management system across all layers for Ernest Logistics — JSP, jQuery and AJAX on the front end; Struts2, Spring, Hibernate and Apache Tomcat on the back end; MySQL for data — digitizing manual freight and distribution workflows."
+          - "Designed and built the Order Entry form, tabular order views and order approve and cancel flows, and contributed to the Scheduling, Order Tracking, User Management and Reporting modules."
+          - "Designed, built and integrated operational reporting with Pentaho and Jasper Reports, giving staff visibility into daily activity."
+          - "Gathered requirements directly from end users and the client, visited the client site for User Acceptance Testing, trained users on the new system and supported them through rollout and afterward."
+          - "Reviewed teammates' code, documented defects, helped the team resolve critical issues and contributed to the system's technical documentation and the company's internal wiki."
+          - "As Web Developer Trainee: built and maintained WordPress and Joomla sites to HTML5 and CSS3 practice, optimized images and logos in Adobe Photoshop and handled hosting, FTP configuration and site backups."
+          - "As hardware and software technician alongside development: prepared and imaged desktops and laptops for staff and interns, installed development software, repaired hardware and troubleshot office network connectivity, printers and IP-camera surveillance."
 
+  # Early customer/technical support roles (2006–2012). Uncomment to show them on the site.
   # - company:
   #     name: Sitel
   #     url: "https://www.sitel.com"
-  #     location: Pasig City Metro Manila
+  #     location: Ortigas Center, Pasig City, Philippines
   #     overview: Sitel is a privately owned contact center company headquartered in Miami, Florida. It provides outsourced sales, technical support, customer service, and other business processes for large companies.
   #   positions:
   #     - designation: Customer Support Representative
   #       start: Dec. 2011
   #       end: Sept. 2012
   #       responsibilities:
-  #         - Provide client support and in-game issue resolution via email and chat.
-  #         - Identifying and escalating priority issues or customer complaints.
-  #         - Attempting to resolve all enquires on first contact with the customer.
-  #         - Having a professional and courteous manner at all times.    
+  #         - "Delivered client support and in-game issue resolution over email and chat, identifying and escalating priority issues and complaints while resolving as much as possible on first contact."
 
   # - company:
-  #     name: 24/7 Customer
+  #     name: "[24]7 Customer"
   #     url: "https://www.247.ai"
-  #     location: Makati City Metro Manila
-  #     overview: Sitel Philippines is a community of barkadahan. We grow together, support each other’s interest, understand and accept each other’s individuality and influence each other to become the best version of ourselves.
+  #     location: Valero St., Makati City, Philippines
+  #     overview: "[24]7.ai provides customer engagement solutions, combining artificial intelligence and human expertise across chat, voice and messaging channels."
   #   positions:
   #     - designation: Technical Support Representative
   #       start: July 2008
   #       end: June 2011
   #       responsibilities:
-  #         - Deliver and build customer satisfaction and loyalty.
-  #         - Provide effective and timely resolution of a range of customer inquiries.
-  #         - Strive for one-call resolution of customer issues.
-  #         - Complete ongoing training to stay abreast of product, service and policy changes.   
-  #         - Strike a positive and cooperative tone with both customers and coworkers.
+  #         - "Provided effective and timely resolution across a range of technical and service inquiries for end users, working to first-call resolution and completing ongoing product, service and policy training."
 
   # - company:
-  #     name: Teletech
-  #     url: "https:/www.ttecjobs.com"
-  #     location: Cainta City Metro Manila
-  #     overview: At TTEC, our purpose, vision, mission and values guide who we are and who we aspire to be, serving as the building blocks for the way we conduct business and build relationships. 
+  #     name: TeleTech
+  #     url: "https://www.ttecjobs.com"
+  #     location: Ortigas Ave. Ext., Cainta, Rizal, Philippines
+  #     overview: At TTEC, our purpose, vision, mission and values guide who we are and who we aspire to be, serving as the building blocks for the way we conduct business and build relationships.
   #   positions:
   #     - designation: Technical Support Representative
   #       start: July 2006
   #       end: Mar. 2008
   #       responsibilities:
-  #         - Troubleshoots customers Internet related concerns.
-  #         - Assists customers regarding their member services and email accounts.
-  #         - Process billing payments over the phone.
-  #         - Inform customers regarding the company’s other line of businesses and offer them the best upgrade package that will suit their needs.   
-          
+  #         - "Troubleshot customer Internet connectivity, member services and email account issues over the phone, processed billing payments and advised customers on service options."

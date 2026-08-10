@@ -1,0 +1,78 @@
+# section information
+section:
+  name: Certifications & Training
+  id: certifications
+  template: sections/education.html # reuses the education timeline template
+  enable: true
+  weight: 6
+  showOnNavbar: true
+  # Can optionally hide the title in sections
+  # hideTitle: true
+
+degrees:
+  - name: AWS Certified AI Practitioner
+    icon: fa-certificate
+    timeframe: Dec 2025 – Dec 2028
+    institution:
+      name: Amazon Web Services
+      url: "https://aws.amazon.com/certification/certified-ai-practitioner/"
+
+  - name: AWS Certified Cloud Practitioner
+    icon: fa-certificate
+    timeframe: Dec 2023 – Dec 2026
+    institution:
+      name: Amazon Web Services
+      url: "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+
+  - name: "Oracle Certified Associate, Java SE 8 Programmer — Exam 1Z0-808, scored 76% against a 65% pass mark. Does not expire."
+    icon: fa-certificate
+    timeframe: Jan 2020
+    institution:
+      name: Oracle
+      url: "https://education.oracle.com"
+
+  - name: AWS training and cloud-computing workshops
+    icon: fa-cloud
+    timeframe: 2019
+    institution:
+      name: Amazon Web Services
+
+  - name: "Selenium Training — automating functional testing with Selenium and Cucumber."
+    icon: fa-vial
+    timeframe: Oct 2017
+    institution:
+      name: Accenture
+      url: "https://www.accenture.com"
+
+  - name: "Computer Hardware Servicing and Consumer Electronics Servicing — hardware, network troubleshooting and electronics for Raspberry Pi and Arduino development."
+    icon: fa-microchip
+    timeframe: Nov 2016 – Jan 2017
+    institution:
+      name: Xavier Technical Training Center
+
+  - name: "Java Code Analysis and Performance Tuning — application response time, high-volume reliability and low-latency behavior."
+    icon: fa-tachometer-alt
+    timeframe: Nov 2015
+    institution:
+      name: Accenture
+      url: "https://www.accenture.com"
+
+  - name: "Mobile Software Development — co-developed a Java ME crowd-based delivery prototype for a logistics system."
+    icon: fa-mobile-alt
+    timeframe: Oct – Dec 2013
+    institution:
+      name: University of the Philippines ITDC
+      url: "https://itdc.up.edu.ph"
+
+  - name: "Java Software Course — built a five-person team desktop application for the TESDA Registry of Certified Workers division in Java, MySQL and Jasper Reports."
+    icon: fa-coffee
+    timeframe: Jan – Feb 2013
+    institution:
+      name: TESDA Taguig
+      url: "https://www.tesda.gov.ph"
+
+  - name: Visual Basic 6 Course
+    icon: fa-code
+    timeframe: Apr 2003
+    institution:
+      name: Informatics

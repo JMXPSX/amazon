@@ -8,17 +8,19 @@ section:
   template: sections/about.html
 
 # your designation
-designation: Software Engineer
+designation: Senior Full Stack Software Engineer
 # your company information
 company:
-  name: Fujitsu
-  url: "https://www.fujitsu.com"
+  name: Solutions Resource
+  url: "https://www.solutionsresource.com"
 
 # your resume. this file path should be relative to you "static" directory
-resume: "https://docs.google.com/presentation/d/1kK9daDSbjJrFOwzkp08wQsJi96ovdl4s/edit#slide=id.p1"
+# The previous link pointed to an outdated Google Slides deck. To re-enable,
+# drop the PDF in "static/" and point this at it, e.g. "/John_Michael_Go_Resume.pdf"
+# resume: "/John_Michael_Go_Resume.pdf"
 
 # a summary about you
-summary: "Full Stack Developer with 6+ years experience in software and web development. Core skills are JQuery and AngularJS for front-end and J2EE technologies like Spring Framework and Hibernate for back-end. Knowledgeable with code management using Git/SVN, Maven for automated java library management. Oracle and MySQL for database and also networking/hardware troubleshooting."
+summary: "Software engineer with 13 years building, shipping and supporting enterprise and SaaS systems for financial services, payments, insurance, logistics and broadcasting clients across four countries. I design and ship REST APIs and microservices end to end — service boundaries, API contracts, the relational data models behind them and the CI/CD pipelines that deploy them — in Java 17 and Spring Boot, and currently in production Node.js and TypeScript on the same multi-tenant platform. I deliver applied GenAI on AWS: Bedrock retrieval-augmented services and a Textract document pipeline that removed manual data entry. Nine of those years were inside global delivery organizations, reporting daily to onshore teams across time zones. I tune what I ship, mentor who I work with, and own production support for both."
 
 # your social links
 # give as many as you want. use font-awesome for the icons.
@@ -29,7 +31,7 @@ socialLinks:
 
   - name: LinkedIn
     icon: "fab fa-linkedin"
-    url: "https://www.linkedin.com/in/john-michael-go-58809869/"
+    url: "https://www.linkedin.com/in/john-michael-c-go"
 
   - name: Twitter
     icon: "fab fa-twitter"

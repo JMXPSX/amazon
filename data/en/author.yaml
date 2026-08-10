@@ -3,14 +3,16 @@ name: "John Michael Go"
 nickname: "Jojo"
 # greeting message before your name. it will default to "Hi! I am" if not provided
 greeting: "Hi, I am"
-# image: "images/author/john.png"
+image: "images/Pic.png"
 # give your some contact information. they will be used in the footer
 contactInfo:
   email: "jmxpsx@yahoo.com"
-  phone: "09167986458"
+  phone: "781-226-9971"
 
 # some summary about what you do
 summary:
-  - I am a Web Developer
-  - I love all IT related stuff!
-  - I am interested to learn interesting technologies
+  - I am a Senior Full Stack Software Engineer
+  - I build REST APIs and microservices in Java and Spring Boot
+  - I ship production Node.js, TypeScript and React
+  - I deliver applied GenAI on AWS Bedrock and Textract
+  - I tune what I ship and own it in production

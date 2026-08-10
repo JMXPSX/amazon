@@ -11,34 +11,41 @@ section:
 # Your Skills.
 # Give a summary of you each skill in the summary section.
 skills:
-  - name: Backend
-    # icon: "/images/sections/skills/kubernetes.png"
-    summary: "Java, Spring MVC, Spring Boot, Hibernate, GoLang, Amazon Web Services, XML/JSON"
-    # url: "https://kubernetes.io/"
+  - name: Languages
+    summary: "Java 17 / 11 / 8 (12+ years), JavaScript (ES6+), TypeScript, SQL, PL/SQL, Python, Bash — object-oriented design, SOLID, design patterns (MVC / DAO), multithreading and concurrency"
+
+  - name: Backend & Architecture
+    summary: "Spring Boot, Spring Framework (MVC, Data, Core), Spring Security, Spring Cloud Gateway, Hibernate, JPA, J2EE, Maven — REST design and versioning, microservice decomposition, OpenAPI / Swagger, OAuth2, JWT, webhook integration with signature validation and idempotency"
+
+  - name: Node.js
+    summary: "Production Node.js backend services and npm — REST endpoint design, service and module structure, async patterns, request validation and error handling, unit and integration testing"
 
   - name: Frontend
-    # icon: "/images/sections/skills/go.png"
-    summary: "Angular, React, JavaScript ES5, TypeScript, HTML, CSS, Bootstrap"
-    # url: "https://golang.org/"
+    summary: "React, Redux, TypeScript, JavaScript (ES6+), HTML5, CSS3 — component-driven responsive interfaces, client-side state management, REST integration"
 
-  - name: Database
-    # icon: "assets/images/author/john.png"
-    summary: "MySQL, Oracle DB, Mongo DB"
+  - name: Databases
+    summary: "Oracle Database (SQL, PL/SQL, stored procedures, schema and index design, execution plans, query tuning), PostgreSQL, MySQL, MongoDB, DynamoDB"
 
-  - name: Virtual Assistance    
+  - name: Cloud — AWS
+    summary: "EC2, ECS, ECR, Lambda, S3, RDS, API Gateway, IAM, VPC, CloudWatch, Bedrock, Textract — VPC subnets and security groups, IAM policy design, ALB / ELB target groups, TLS termination, metrics, log tracing and alarms"
+
+  - name: Applied GenAI
+    summary: "AWS Bedrock with Anthropic Claude — retrieval-augmented generation, multi-modal inference, prompt engineering, taken from prototype through stakeholder demo into deployed production services; AWS Textract extraction with field-level confidence scoring and human-in-the-loop review routing"
+
+  - name: DevOps & Delivery
+    summary: "Docker, Kubernetes, Jenkins, GitLab CI, Git / GitHub pull-request workflow, Maven — containerized build, test and deploy pipelines across Dev, Staging and Production; Linux / RHEL administration and production troubleshooting"
+
+  - name: Performance & Troubleshooting
+    summary: "JVM memory, garbage collection and tuning; SQL and index tuning, N+1 and fetch-strategy remediation; production log and system-message analysis, resource utilization analysis, root-cause isolation and incident resolution"
+
+  - name: Testing & Quality
+    summary: "JUnit, Mockito, Selenium WebDriver, Cucumber — unit, integration and automated regression suites, test-driven development, test data preparation, behaviour-level UI regression with screenshot capture, peer code review"
+
+  - name: Identity & Systems Administration
+    summary: "Windows Server and Active Directory (users, groups, permissions), Google Workspace admin console (user lifecycle, groups, organizational units), identity and access management"
+
+  - name: Virtual Assistance
     summary: "Product Research, Listing Creation, Supplier Sourcing, Inventory Management, Amazon Copywriting, Amazon Sponsored Ads"
-    
-  - name: Testing   
-    summary: "JUnit, Selenium, Cucumber"
 
-  - name: HTTP Server   
-    summary: "Apache Tomcat, NodeJS, ExpressJS"
-
-  - name: OS   
-    summary: "Ubuntu, Mint, Windows, Windows Server, Mac OSX, Android, iOS"
-
-  - name: Web   
-    summary: "Wordpress, Joomla, WAMP, XAMP"
-
-  - name: Graphics   
-    summary: "Adobe Photoshop, Adobe Illustrator, GIMP, Canva"
+  - name: Earlier Technologies
+    summary: "2013–2020, historical: AngularJS 1.6, jQuery, ExtJS, VueJS, JSP / Servlets, Struts2, AJAX, Apache Tomcat, Apache POI, Pentaho, Jasper Reports, SOAP UI, Postman, HPALM, Oracle Banking Platform, WordPress, Joomla, Hugo, Adobe Photoshop"

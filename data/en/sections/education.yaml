@@ -1,0 +1,21 @@
+# section information
+section:
+  name: Education
+  id: education
+  template: sections/education.html # Use "sections/education-alt.html" for the alternate template.
+  enable: true
+  weight: 5
+  showOnNavbar: true
+  # Can optionally hide the title in sections
+  # hideTitle: true
+
+degrees:
+  - name: Bachelor of Science in Computer Science
+    icon: fa-graduation-cap
+    timeframe: 2005
+    institution:
+      name: AMA Computer College, Iloilo City, Philippines
+      url: "https://www.amaes.edu.ph"
+    extracurricularActivities:
+      - Best in Program, April 2005 graduating class.
+      - "Capstone project: Stack Attack — a block-puzzle game combining four game types, built in Visual Basic 6 with Adobe Photoshop and Flash artwork and integrated animation and audio."
