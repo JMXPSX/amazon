@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="JG">
+  <!-- Monogram favicon. Designed to survive 16px: solid ground, one heavy
+       shape, no gradients or hairlines. Navy matches --navbar-text in
+       static/css/custom.css. -->
+  <rect width="64" height="64" rx="14" fill="#1c2d41"/>
+  <text x="32" y="45"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="36"
+        font-weight="700"
+        letter-spacing="-1"
+        fill="#ffffff"
+        text-anchor="middle">JG</text>
+</svg>

@@ -26,7 +26,9 @@
   {{ $authorImage = $author.image }}
 {{ end }}
 {{ $authorImage := resources.Get $authorImage }}
-{{ $authorImage := $authorImage.Fit "148x148" }}
+{{/* Fill (not Fit) so non-square sources are cropped to a true square instead of
+     being stretched by the fixed 148x148 in home.css. 296px = 2x for retina. */}}
+{{ $authorImage := $authorImage.Fill "440x440" }}
 
 {{/* get file that matches the filename as specified as src="" in shortcode */}}
 {{ $src := resources.Get $backgroundImage }}
@@ -44,6 +46,8 @@
 {{ $small := $src.Resize $smallw }}
 {{ $medium := $src.Resize $mediumw }}
 {{ $large := $src.Resize $largew }}
+{{/* Cap the widest breakpoint so very large source photos are not served raw. */}}
+{{ $xlarge := $src.Resize "2000x" }}
 
 {{/* only use images smaller than or equal to the src (original) image size, as Hugo will upscale small images */}}
 {{/* set the sizes attribute to (min-width: 35em) 1200px, 100vw unless overridden in shortcode */}}
@@ -94,8 +98,8 @@
         }
     }
     @media (min-width: 1501px) { /* or 301 if you want really the same as previously.  */
-      #homePageBackgroundImageDivStyled {   
-          background-image: url('{{ strings.TrimSuffix "/" site.BaseURL }}{{ $src.RelPermalink }}');
+      #homePageBackgroundImageDivStyled {
+          background-image: url('{{ strings.TrimSuffix "/" site.BaseURL }}{{ $xlarge.RelPermalink }}');
         }
     }
     </style>
@@ -105,21 +109,30 @@
     class="background container-fluid"
   ></div>
   <div class="container content text-center">
-    <img src="{{ $authorImage.RelPermalink }}"
-      class="rounded-circle mx-auto d-block img-fluid"
-    />
-    <h1 class="greeting"> {{ $author.greeting }} {{ $name }}</h1>
-    <div class="typing-carousel">
-      <span id="ityped" class="ityped"></span>
-      <span class="ityped-cursor"></span>
+    {{/* Wrapper exists purely so a single translucent scrim can sit behind the
+         avatar, the greeting and the typing line. Styled in
+         static/css/custom.css. */}}
+    <div class="hero-text-panel">
+      <img src="{{ $authorImage.RelPermalink }}"
+        class="rounded-circle mx-auto d-block img-fluid"
+      />
+      <h1 class="greeting"> {{ $author.greeting }} {{ $name }}</h1>
+      <div class="typing-carousel">
+        <span id="ityped" class="ityped"></span>
+        <span class="ityped-cursor"></span>
+      </div>
+      {{/* Moved inside the panel so its widest entry sets the panel's width.
+           The carousel JS locates this by getElementById, so its position in
+           the DOM does not matter. It is laid out but invisible and zero-height
+           — see the width-sizer rules in static/css/custom.css. */}}
+      <ul id="typing-carousel-data">
+        {{ if $author.summary }}
+          {{ range $author.summary }}
+            <li>{{ . }}</li>
+          {{ end}}
+        {{ end }}
+      </ul>
     </div>
-    <ul id="typing-carousel-data">
-      {{ if $author.summary }}
-        {{ range $author.summary }}
-          <li>{{ . }}</li>
-        {{ end}}
-      {{ end }}
-    </ul>
     {{ if $sections }}
       {{ range first 1 (where (sort $sections "section.weight") ".section.enable" true) }}
         {{ $sectionID := replace (lower .section.name) " " "-"  }}

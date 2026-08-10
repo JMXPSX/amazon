@@ -21,6 +21,14 @@ enableEmoji: true
 
 # Site parameters
 params:
+  # Hero background image. Resolved from "assets/", theme assets included.
+  background: "/images/laptop-wooden-table.jpg"
+
+  logo:
+    # SVG is passed through untouched by the theme, which resizes raster
+    # favicons to 42px wide — so this stays sharp at every size.
+    favicon: "/images/favicon.svg"
+
   # GitHub repo URL of your site
   gitRepo: https://github.com/hugo-toha/hugo-toha.github.io
 
