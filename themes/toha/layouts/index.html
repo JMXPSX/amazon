@@ -25,9 +25,7 @@
     <link rel="stylesheet" href="{{ "/css/sections/achievements.css" | relURL }}"/>
 
     <!-- Add Google Analytics if enabled in configuration -->
-    {{ if site.GoogleAnalytics }}
-        {{ template "_internal/google_analytics_async.html" . }}
-    {{ end }}
+    {{ template "_internal/google_analytics.html" . }}
   </head>
   <body data-spy="scroll" data-target="#top-navbar" data-offset="100">
 
