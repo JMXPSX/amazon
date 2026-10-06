@@ -19,8 +19,21 @@ markup:
 # Enable global emoji support
 enableEmoji: true
 
+# Always re-download remote resources (the projects Google Sheet) on every
+# build instead of reusing a cached copy.
+caches:
+  getresource:
+    maxAge: 0
+
 # Site parameters
 params:
+  # Google Sheet that drives the Projects section. Must be shared as "Anyone
+  # with the link can view". The first tab is used; to read another tab, add
+  # gid: <the number after #gid= in the Sheet URL>. Remove this block to use
+  # only data/en/sections/projects.yaml, which is also the fallback.
+  projectsSheet:
+    id: "11Jc-bkbvYEsIsG_eglrs4i9jZT1o2kMnIqwDBKr4F44"
+
   # Hero background image. Resolved from "assets/", theme assets included.
   background: "/images/laptop-wooden-table.jpg"
 

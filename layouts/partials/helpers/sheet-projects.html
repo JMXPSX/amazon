@@ -1,0 +1,94 @@
+{{/*
+  Returns the project list for the projects section.
+
+  Reads the Google Sheet configured at site.Params.projectsSheet (shared as
+  "Anyone with the link can view") and maps each row onto the fields the
+  theme's project card expects. Falls back to the list passed in (the YAML
+  projects in data/en/sections/projects.yaml) whenever the Sheet is not
+  configured, unreachable, or doesn't look like the expected CSV, so a Google
+  problem never breaks a deploy.
+
+  Sheet columns (header row, any order): published, order, name, role,
+  timeline, summary, tags, url, repo, logo. Only "published" and "name" are
+  required. Rows are shown when published is TRUE, sorted by order.
+*/}}
+{{ $fallback := . }}
+{{ $projects := $fallback }}
+
+{{ with site.Params.projectsSheet }}
+  {{ $url := printf "https://docs.google.com/spreadsheets/d/%s/export?format=csv" .id }}
+  {{ with .gid }}
+    {{ $url = printf "%s&gid=%v" $url . }}
+  {{ end }}
+  {{ $rows := slice }}
+
+  {{ with try (resources.GetRemote $url) }}
+    {{ with .Err }}
+      {{ warnf "projects: could not fetch Google Sheet, using YAML fallback: %s" . }}
+    {{ else with .Value }}
+      {{ if ne .MediaType.Type "text/csv" }}
+        {{ warnf "projects: Google Sheet returned %s instead of CSV (is it shared as 'Anyone with the link'?), using YAML fallback" .MediaType.Type }}
+      {{ else }}
+        {{ with try (transform.Unmarshal (dict "delimiter" ",") .) }}
+          {{ with .Err }}
+            {{ warnf "projects: could not parse Google Sheet CSV, using YAML fallback: %s" . }}
+          {{ else }}
+            {{ $rows = .Value }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ else }}
+      {{ warnf "projects: Google Sheet not found, using YAML fallback: %s" $url }}
+    {{ end }}
+  {{ end }}
+
+  {{ if $rows }}
+    {{ $header := slice }}
+    {{ range index $rows 0 }}
+      {{ $header = $header | append (lower (trim . " ")) }}
+    {{ end }}
+
+    {{ if and (in $header "published") (in $header "name") }}
+      {{ $list := slice }}
+      {{ range after 1 $rows }}
+        {{ $row := . }}
+        {{ $r := dict }}
+        {{ range $i, $col := $header }}
+          {{ $val := "" }}
+          {{ if lt $i (len $row) }}
+            {{ $val = trim (index $row $i) " " }}
+          {{ end }}
+          {{ $r = merge $r (dict $col $val) }}
+        {{ end }}
+
+        {{ if and (eq (lower $r.published) "true") $r.name }}
+          {{ $weight := 9999 }}
+          {{ with $r.order }}
+            {{ $weight = float . }}
+          {{ end }}
+          {{ $tags := slice }}
+          {{ range split ($r.tags | default "") "," }}
+            {{ with trim . " " }}
+              {{ $tags = $tags | append . }}
+            {{ end }}
+          {{ end }}
+          {{ $list = $list | append (dict
+            "name" $r.name
+            "role" $r.role
+            "timeline" $r.timeline
+            "summary" $r.summary
+            "tags" $tags
+            "url" $r.url
+            "repo" $r.repo
+            "logo" $r.logo
+            "weight" $weight
+          ) }}
+        {{ end }}
+      {{ end }}
+      {{ $projects = sort $list "weight" }}    {{ else }}
+      {{ warnf "projects: Google Sheet header is missing 'published' or 'name' columns, using YAML fallback" }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ return $projects }}

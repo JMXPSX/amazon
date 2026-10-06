@@ -55,7 +55,7 @@ directory, because every section is data-driven.
 | `data/en/sections/about.yaml` | Designation, employer, bio, social links |
 | `data/en/sections/skills.yaml` | Skill groups |
 | `data/en/sections/experiences.yaml` | Employment history and client engagements |
-| `data/en/sections/projects.yaml` | Projects |
+| `data/en/sections/projects.yaml` | Projects section settings, plus the fallback project list (the cards normally come from Google Sheets, see below) |
 | `data/en/sections/education.yaml` | Degrees |
 | `data/en/sections/certifications.yaml` | Certifications and training |
 | `data/en/sections/achievements.yaml` | Achievements (currently disabled) |
@@ -78,6 +78,45 @@ Education (5) · Certifications & Training (6). Disabled sections sit at 8–9.
 `certifications.yaml` reuses `sections/education.html` — the timeline layout
 suits certifications, and unlike the projects template it hardcodes no DOM IDs,
 so two sections can share it safely.
+
+## Projects from Google Sheets
+
+The project cards are read from the **Portfolio Projects** Google Sheet on
+every build, so adding a project is a new row, not a code change.
+
+- **Sheet:** set in `config.yaml` under `params.projectsSheet.id`. The first
+  tab is read unless `gid` is set. It must be shared as *Anyone with the link
+  can view*.
+- **Columns** (header row, any order): `published` (TRUE/FALSE), `order`,
+  `name`, `role`, `timeline`, `summary`, `tags` (comma-separated), `url`,
+  `repo`, `logo`. Only `published` and `name` are required. Rows show when
+  `published` is TRUE, sorted by `order`. `summary` accepts Markdown.
+- **Code:** `layouts/partials/helpers/sheet-projects.html` fetches and maps the
+  rows; `layouts/partials/sections/projects.html` overrides the theme's section
+  to use it. The theme files are untouched.
+- **Fallback:** if the Sheet is unreachable, not shared, or missing the
+  required columns, the build prints a `WARN projects: ...` line and uses the
+  `projects:` list in `data/en/sections/projects.yaml`. That list does not
+  update itself, so copy new projects into it occasionally if you want the
+  fallback to stay current.
+- **Caching:** `caches.getresource.maxAge: 0` in `config.yaml` makes every build
+  re-download the Sheet.
+
+### Publishing after an edit
+
+`scripts/sheet-publish.gs` adds a **Portfolio → Publish site** menu to the
+Sheet that triggers a Netlify build:
+
+1. Netlify → Site configuration → Build & deploy → **Build hooks** → *Add build
+   hook* (branch `main`). Copy the URL.
+2. In the Sheet: Extensions → Apps Script. Replace the default code with
+   `scripts/sheet-publish.gs`, paste the hook URL into `NETLIFY_BUILD_HOOK`,
+   and save.
+3. Reload the Sheet. Use Portfolio → Publish site; the first run asks for
+   authorization.
+
+Treat the hook URL like a password: anyone who has it can trigger builds.
+Keep it in the Apps Script only, not in this repo.
 
 ## Theme modifications
 
