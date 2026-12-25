@@ -1,0 +1,27 @@
+# section information
+section:
+  name: Services
+  id: services
+  enable: true
+  weight: 2
+  showOnNavbar: true
+  template: sections/cards.html
+
+# Show the contact button from author.yaml next to the title.
+contactButton: true
+
+cards:
+  - name: Workflow automation
+    summary: "Repetitive work moved into n8n workflows, with checks along the way and a person approving anything unusual."
+
+  - name: AI assistants
+    summary: "Assistants built with the Claude API that research, draft and sort, with their output checked in code before it is used."
+
+  - name: Document processing
+    summary: "Details read from invoices, receipts and other documents, checked, and sent to a person when something looks wrong."
+
+  - name: API integrations
+    summary: "Systems connected through REST APIs and webhooks, with signature checks and protection against duplicate requests."
+
+  - name: Full-stack development
+    summary: "Web applications in Java, Spring Boot and React, from the database and API to the screens people use."

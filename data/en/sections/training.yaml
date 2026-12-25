@@ -4,7 +4,7 @@ section:
   id: training
   template: sections/education.html # reuses the education cards
   enable: true
-  weight: 7
+  weight: 9
   showOnNavbar: true
 
 degrees:

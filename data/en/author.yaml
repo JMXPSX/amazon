@@ -9,9 +9,10 @@ contactInfo:
   email: "jmxpsx@yahoo.com"
   phone: "781-226-9971"
 
-# some summary about what you do
+# role line of the hero; the current job title is "designation" in sections/about.yaml
+headline: "AI Automation Engineer & Senior Full Stack Developer"
+# supporting line of the hero; several items are joined with a dot
 summary:
-  - I build REST APIs and microservices in Java and Spring Boot
-  - I ship production Node.js, TypeScript and React
-  - I deliver applied GenAI on AWS Bedrock and Textract
-  - I tune what I ship and own it in production
+  - Automations with built-in checks and human approval
+# button in the hero and Services; opens an email to contactInfo.email
+contactButton: Discuss a project

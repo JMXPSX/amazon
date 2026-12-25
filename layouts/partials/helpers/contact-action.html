@@ -1,0 +1,13 @@
+{{/*
+  Returns the contact button (href, label, icon) from an author data file, or
+  false when "contactButton" or "contactInfo.email" is not set.
+*/}}
+{{ $action := false }}
+{{ if and .contactButton .contactInfo.email }}
+  {{ $action = dict
+    "href" (printf "mailto:%s?subject=%s" .contactInfo.email (replace (urlquery .contactButton) "+" "%20"))
+    "label" .contactButton
+    "icon" "mail"
+  }}
+{{ end }}
+{{ return $action }}

@@ -3,7 +3,7 @@ section:
   name: Skills
   id: skills
   enable: true
-  weight: 2
+  weight: 4
   showOnNavbar: true
   # Can optionally hide the title in sections
   # hideTitle: true
@@ -29,6 +29,10 @@ buttons:
 # Your Skills.
 # Give a summary of you each skill in the summary section.
 skills:
+  - name: AI Automation
+    categories: [ai]
+    summary: "Workflow Automation with n8n, Claude API, Google Sheets and Gmail — automatic checks on AI output, with human approval for anything unusual; Claude Code"
+
   - name: Languages
     categories: [backend, frontend]
     summary: "Java 17 / 11 / 8 (12+ years), JavaScript (ES6+), TypeScript, SQL, PL/SQL, Python, Bash — object-oriented design, SOLID, design patterns (MVC / DAO), multithreading and concurrency"
@@ -55,7 +59,7 @@ skills:
 
   - name: Applied GenAI
     categories: [ai, cloud]
-    summary: "AWS Bedrock with Anthropic Claude — retrieval-augmented generation, multi-modal inference, prompt engineering, taken from prototype through stakeholder demo into deployed production services; AWS Textract extraction with field-level confidence scoring and human-in-the-loop review routing"
+    summary: "Generative AI on Amazon Bedrock with Anthropic Claude — Retrieval-Augmented Generation (RAG), multi-modal inference, prompt engineering, taken from prototype through stakeholder demo into deployed production services; AWS Textract extraction with field-level confidence scoring and human-in-the-loop review routing"
 
   - name: DevOps & Delivery
     categories: [cloud]

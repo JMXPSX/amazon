@@ -9,32 +9,36 @@ Built with [Hugo](https://gohugo.io/) using a vendored copy of the
 
 ---
 
-## Prerequisites
+## Running locally
 
-Hugo **extended** 0.163 or later, and Node.js. The modern layout compiles its
-CSS with Tailwind, so the npm packages must be installed before Hugo runs.
+**First time only** (or after a fresh clone): install Hugo **extended** 0.163
+or later and [Node.js](https://nodejs.org/) 22, then the npm packages:
 
 ```powershell
 winget install Hugo.Hugo.Extended
 npm install
 ```
 
-Verify the version string contains `+extended`:
+`hugo version` should contain `+extended`.
 
-```powershell
-hugo version
-```
-
-## Running locally
+**Every time:**
 
 ```powershell
 hugo server -D --disableFastRender
 ```
 
-The site is served at http://localhost:1313/. The dev server overrides `baseURL`
-automatically, so the production URL in `config.yaml` does not interfere.
+Open http://localhost:1313/. Edits reload automatically; press Ctrl+C to stop.
+The dev server overrides `baseURL`, so the production URL in `config.yaml` does
+not interfere.
 
-To check that the site builds without writing anything to disk:
+Run `npm install` again whenever `package.json` changes. The modern layout needs
+Tailwind, Alpine.js and Fuse.js, so without the packages the build fails with
+errors such as `Could not resolve "alpinejs"`.
+
+If you edit the projects Google Sheet while the server is running, restart it to
+load the new rows.
+
+To check that the site builds without writing the pages to `public/`:
 
 ```powershell
 hugo --renderToMemory -D
@@ -47,9 +51,11 @@ directory, because every section is data-driven.
 
 | File | Drives |
 | --- | --- |
-| `data/en/author.yaml` | Name, greeting, contact info, summary lines on the hero |
+| `data/en/author.yaml` | Name, headline, supporting line and contact button on the hero; contact info |
 | `data/en/site.yaml` | Copyright line and meta description |
 | `data/en/sections/about.yaml` | Designation, employer, bio, social links |
+| `data/en/sections/services.yaml` | Services cards |
+| `data/en/sections/how-i-work.yaml` | How I work steps |
 | `data/en/sections/skills.yaml` | Skill groups |
 | `data/en/sections/experiences.yaml` | Employment history and client engagements |
 | `data/en/sections/projects.yaml` | Projects section settings, plus the fallback project list (the cards normally come from Google Sheets, see below) |
@@ -70,8 +76,9 @@ Each section file carries a `section:` block controlling `enable`, `weight`
 renders each through the partial named in `section.template`, falling back to
 `sections/<id>.html`.
 
-Current order: About (1) · Skills (2) · Experiences (3) · Projects (4) ·
-Education (5) · Certifications (6) · Training (7). Disabled sections sit at 8–9.
+Current order: About (1) · Services (2) · How I work (3) · Skills (4) ·
+Experiences (5) · Projects (6) · Education (7) · Certifications (8) ·
+Training (9). Disabled sections sit at 10–11.
 
 `training.yaml` reuses the education cards (`template: sections/education.html`).
 
@@ -89,8 +96,12 @@ every build, so adding a project is a new row, not a code change.
   can view*.
 - **Columns** (header row, any order): `published` (TRUE/FALSE), `order`,
   `name`, `role`, `timeline`, `summary`, `tags` (comma-separated), `url`,
-  `repo`, `logo`. Only `published` and `name` are required. Rows show when
-  `published` is TRUE, sorted by `order`. `summary` accepts Markdown.
+  `repo`, `logo`, `image`. Only `published` and `name` are required. Rows show when
+  `published` is TRUE, sorted by `order`. `summary` accepts Markdown,
+  including blank lines between paragraphs (Alt+Enter in the cell).
+- **Pictures:** put a PNG in `assets/images/projects/` named after the project,
+  lowercase with dashes (`ai-invoice-and-receipt-processor.png`), or set the
+  Sheet's `image` column to any file name in that folder. A 3:1 shape fits best.
 - **Code:** `layouts/partials/helpers/sheet-projects.html` fetches and maps the
   rows; `layouts/partials/portfolio/modern/home.html` feeds them to the cards,
   the project count in About and the search index.
@@ -132,13 +143,15 @@ Everything else lives in this project and overrides the theme:
 
 | File | Why |
 | --- | --- |
-| `layouts/partials/portfolio/modern/home.html` | Copy of the theme file; reads projects from the Google Sheet and hides empty filters |
+| `layouts/partials/portfolio/modern/home.html` | Copy of the theme file; reads projects from the Google Sheet, hides empty filters, and adds the hero headline and contact button |
 | `layouts/partials/portfolio/modern/sections/certifications.html` | Copy of the theme file; shows dates instead of "Verified" |
+| `layouts/partials/portfolio/modern/sections/projects.html` | Copy of the theme file; shows project pictures and multi-paragraph summaries on the cards |
+| `layouts/partials/sections/cards.html` | Cards for the Services and How I work sections |
 | `layouts/404.html` | Modern 404 page; the theme's needs the classic Bootstrap bundle |
 | `i18n/en.yaml` | Labels of the highlight strip in About |
 
 When updating the theme, replace the folder, redo the `hugo.yaml` change, and
-compare the two copied files with their new theme versions.
+compare the three copied files with their new theme versions.
 
 Layout options (section menu style, hero style, search) are in `config.yaml`
 under `params.features.portfolio.modern`.

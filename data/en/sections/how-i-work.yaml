@@ -1,0 +1,27 @@
+# section information
+section:
+  name: How I work
+  id: how-i-work
+  enable: true
+  weight: 3
+  showOnNavbar: true
+  template: sections/cards.html
+
+# Show the cards as numbered steps.
+numbered: true
+
+cards:
+  - name: Map the process
+    summary: "Go through how the work is done today, step by step, and agree on what to automate."
+
+  - name: Build it
+    summary: "Build the workflow or application, with checks in code around any AI step."
+
+  - name: Test with sample data
+    summary: "Run it on sample data, including unusual cases, before it touches real work."
+
+  - name: Keep a person in charge
+    summary: "Anything unusual goes to a person to approve, with the reason it was flagged."
+
+  - name: Hand over with notes
+    summary: "Deliver it with notes on how it works and how to run it."

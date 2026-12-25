@@ -9,7 +9,7 @@
   problem never breaks a deploy.
 
   Sheet columns (header row, any order): published, order, name, role,
-  timeline, summary, tags, url, repo, logo. Only "published" and "name" are
+  timeline, summary, tags, url, repo, logo, image. Only "published" and "name" are
   required. Rows are shown when published is TRUE, sorted by order.
 */}}
 {{ $fallback := . }}
@@ -81,6 +81,7 @@
             "url" $r.url
             "repo" $r.repo
             "logo" $r.logo
+            "image" $r.image
             "weight" $weight
           ) }}
         {{ end }}

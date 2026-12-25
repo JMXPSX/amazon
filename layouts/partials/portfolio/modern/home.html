@@ -1,4 +1,4 @@
-{{- /* Copy of the theme file with one addition, marked "Local change". */ -}}
+{{- /* Copy of the theme file with additions, marked "Local change". */ -}}
 {{- $page := . -}}
 {{- $config := $page.Site.Params.features.portfolio.modern | default dict -}}
 {{- $navLayout := $config.navigation | default "bar" -}}
@@ -133,7 +133,10 @@
   <div class="hero-inner">
     {{- with $avatarRes }}<img class="hero-avatar" src="{{ .RelPermalink }}" alt="{{ $author.name }}" width="92" height="92">{{ end -}}
     <h1 class="hero-title" id="hero-title">{{ $headline }}</h1>
-    {{- if and $aboutSec $aboutSec.section.enable $aboutSec.designation -}}
+    {{- /* Local change: "headline" in author.yaml replaces the job title here. */ -}}
+    {{- if $author.headline -}}
+    <p class="hero-role">{{ $author.headline }}</p>
+    {{- else if and $aboutSec $aboutSec.section.enable $aboutSec.designation -}}
     <p class="hero-role">
       {{ $aboutSec.designation }}
       {{- with $aboutSec.company }} {{ i18n "at" }} <a href="{{ partial "helpers/get-page-url.html" .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end -}}
@@ -141,6 +144,10 @@
     {{- end -}}
     {{- with $author.summary -}}
       <p class="hero-summary">{{ delimit . " · " }}</p>
+    {{- end -}}
+    {{- /* Local change: contact button. */ -}}
+    {{- with partial "helpers/contact-action.html" $author -}}
+      <a class="pf-btn mt-5" href="{{ .href }}"><span>{{ .label }}</span>{{ partial "components/icon.html" (dict "name" .icon) }}</a>
     {{- end -}}
     {{- if $socialLinks -}}
     <div class="hero-socials" aria-label="{{ i18n "portfolio_social_profiles" }}">

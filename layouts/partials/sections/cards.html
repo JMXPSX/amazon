@@ -1,0 +1,21 @@
+{{- /* Cards with a title and a short text, used by the Services and How I work
+       sections. "numbered" shows them as ordered steps; "contactButton" adds the
+       contact button next to the section title. */ -}}
+{{- $header := dict "id" ._sectionID "section" .section -}}
+{{- if .contactButton -}}
+  {{- $author := (index hugo.Data site.Language.Lang).author -}}
+  {{- with partial "helpers/contact-action.html" $author }}{{ $header = merge $header (dict "action" .) }}{{ end -}}
+{{- end -}}
+{{ partial "portfolio/modern/section-header.html" $header }}
+{{- $numbered := .numbered | default false -}}
+{{- if $numbered }}<ol class="skills-grid" role="list">{{ else }}<ul class="skills-grid" role="list">{{ end -}}
+  {{- range $i, $card := .cards -}}
+  <li class="modern-card skill-card">
+    <div class="skill-head">
+      {{- if $numbered }}<span class="skill-icon text-sm font-semibold" aria-hidden="true">{{ add $i 1 }}</span>{{ end -}}
+      <h3 class="skill-title">{{ $card.name }}</h3>
+    </div>
+    <p class="skill-summary">{{ $card.summary | markdownify }}</p>
+  </li>
+  {{- end -}}
+{{- if $numbered }}</ol>{{ else }}</ul>{{ end -}}

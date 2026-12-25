@@ -3,7 +3,7 @@ section:
   name: Certifications
   id: certifications
   enable: true
-  weight: 6
+  weight: 8
   showOnNavbar: true
 
 # "timeframe" is shown by layouts/partials/portfolio/modern/sections/certifications.html
@@ -15,7 +15,7 @@ certifications:
 
   - name: AWS Certified Cloud Practitioner
     issuer: Amazon Web Services
-    timeframe: Dec 2023 – Dec 2026
+    timeframe: Expired December 2026
     url: "https://aws.amazon.com/certification/certified-cloud-practitioner/"
 
   - name: "Oracle Certified Associate, Java SE 8 Programmer — Exam 1Z0-808, scored 76% against a 65% pass mark"
