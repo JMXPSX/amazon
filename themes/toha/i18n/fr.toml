@@ -3,16 +3,22 @@
 other = "Accueil"
 
 [posts]
-other = "Des postes"
+other = "Articles"
 
 [toc_heading]
 other = "Table des matières"
+
+[tags]
+other = "Mots clés"
+
+[categories]
+other = "Catégories"
 
 [at]
 other = "chez"
 
 [resume]
-other = "Mon Curriculum vitæ"
+other = "Mon Curriculum Vitæ"
 
 [navigation]
 other = "Navigation"
@@ -33,7 +39,7 @@ other = "Restez à jour par e-mail"
 other = "Entrez une adresse e-mail"
 
 [newsletter_warning]
-other = "Nous ne partagerons jamais votre courriel avec quelqu'un d'autre."
+other = "En renseignant votre adresse e-mail, vous acceptez de recevoir la newsletter de ce site."
 
 [submit]
 other = "Envoyer"
@@ -47,6 +53,9 @@ other = "Précédent"
 [next]
 other = "Suivant"
 
+[share_on]
+other = "Partager sur"
+
 [improve_this_page]
 other = "Améliorez cette page"
 
@@ -57,10 +66,10 @@ other = "sur"
 other = "Publications"
 
 [taken_courses]
-other = "Taken Courses"
+other = "Cours suivis"
 
 [course_name]
-other = "Cours suivis"
+other = "Intitulé du cours"
 
 [total_credit]
 other = "Crédit total"
@@ -71,5 +80,343 @@ other = "Crédit obtenu"
 [extracurricular_activities]
 other = "Activités extra-scolaires"
 
-[see_more]
+[show_more]
 other = "En savoir plus"
+
+[show_less]
+other = "Montrer moins"
+
+[responsibilities]
+other = "Responsabilités :"
+
+[present]
+other = "Aujourd'hui"
+
+[comments_javascript]
+other = "Merci d'activer JavaScript pour voir le"
+
+[comments_by]
+other = "commentaires fournis par"
+
+[read]
+other = "Lire"
+
+# [project_star]
+# other = "Star"
+
+[project_details]
+other = "Détails"
+
+[publication_doi]
+other = "DOI"
+
+[publication_arxiv]
+other = "arXiv"
+
+[err_404]
+other = "La page que vous recherchez n'est pas disponible."
+
+[more]
+other = "Suite"
+
+[view_certificate]
+other = "Afficher le certificat"
+
+[notes]
+other = "Notes"
+
+[disclaimer_text]
+other = "Avis de responsabilité"
+
+[search]
+other = "Chercher"
+
+[minute]
+one = "minute"
+other = "minutes"
+
+[load_more_posts]
+other = "Charger plus d’articles"
+
+[loading_posts]
+other = "Chargement des articles…"
+
+[posts_loaded]
+other = "Des articles supplémentaires ont été chargés."
+
+[all_posts_loaded]
+other = "Tous les articles ont été chargés."
+
+[posts_load_error]
+other = "Impossible de charger plus d’articles. Réessayez ou utilisez les liens de pagination ci-dessous."
+
+# Code panel labels fall back to English until translated.
+[code_block_code]
+other = "Code"
+
+[code_block_copy]
+other = "Copy"
+
+[code_block_copied]
+other = "Copied!"
+
+[code_block_copy_error]
+other = "Copy failed. Try again."
+
+[code_block_show_all]
+one = "Show all {{ .Count }} line"
+other = "Show all {{ .Count }} lines"
+
+[code_block_show_less]
+other = "Show fewer lines"
+
+[skill_details_view]
+other = "View details"
+
+[skill_details_close]
+other = "Close skill details"
+
+[skill_details_within]
+other = "Within {{ .Name }}"
+
+
+[docs_overview]
+other = "Vue d’ensemble"
+
+[docs_page_navigation]
+other = "Navigation des pages"
+
+[docs_previous]
+other = "Précédent"
+
+[docs_next]
+other = "Suivant"
+
+[docs_skip_content]
+other = "Aller au contenu"
+
+[docs_navigation]
+other = "Navigation de la documentation"
+
+[docs_dark_mode]
+other = "Mode sombre"
+
+[docs_breadcrumb]
+other = "Fil d’Ariane"
+
+[docs_on_this_page]
+other = "Sur cette page"
+
+[docs_get_started]
+other = "Explorer la documentation"
+
+[docs_search]
+other = "Rechercher dans la documentation"
+
+
+[docs_search_placeholder]
+other = "Rechercher des pages…"
+
+
+[docs_search_loading]
+other = "Recherche…"
+
+
+[docs_search_empty]
+other = "Aucune page correspondante."
+
+
+[docs_search_results]
+other = "Les pages correspondantes sont affichées ci-dessous."
+
+
+[docs_search_error]
+other = "La recherche est indisponible. Veuillez réessayer."
+
+
+[docs_search_retry]
+other = "Réessayer"
+
+
+[docs_search_no_script]
+other = "La recherche nécessite JavaScript. Utilisez les liens de navigation ci-dessous."
+
+
+[docs_edit_page]
+other = "Modifier cette page"
+
+[docs_search_close]
+other = "Fermer la recherche"
+
+[docs_search_escape]
+other = "Esc"
+
+[blog_recent_posts]
+other = "Articles récents"
+
+[blog_topics]
+other = "Sujets"
+
+[blog_all_posts]
+other = "Tous"
+
+[blog_see_all]
+other = "Voir tous les articles"
+
+[blog_start_series]
+other = "Commencer la série"
+
+[blog_empty]
+other = "Aucun article pour le moment."
+
+[blog_navigation]
+other = "Navigation du blog"
+
+[blog_feed]
+other = "Flux RSS"
+
+[blog_archive_browse]
+other = "Parcourir le blog"
+
+[blog_archive_all_posts]
+other = "Tous les articles"
+
+[blog_post_date]
+other = "Date"
+
+[blog_reading_time]
+other = "Temps de lecture"
+
+[blog_post_title]
+other = "Titre"
+
+[series]
+other = "Séries"
+
+[blog_all_series]
+other = "Toutes les séries"
+
+[blog_post_count]
+one = "{{ .Count }} article"
+other = "{{ .Count }} articles"
+
+[blog_topics_empty]
+other = "Aucun sujet pour le moment."
+
+[blog_series_position]
+other = "Partie {{ .Part }} sur {{ .Total }}"
+
+
+[portfolio_navigation]
+other = "Sections du portfolio"
+
+[portfolio_section_label]
+other = "Section"
+
+[portfolio_currently]
+other = "Actuellement"
+
+[portfolio_full_timeline]
+other = "Parcours complet"
+
+[portfolio_contributions]
+other = "Contributions clés"
+
+[portfolio_soft_skills]
+other = "Compétences transversales"
+
+[portfolio_certifications]
+other = "Certifications"
+
+[portfolio_verified]
+other = "Certificat vérifié"
+
+[portfolio_verified_on]
+other = "Vérifié sur {{ .Issuer }}"
+
+[portfolio_authors]
+other = "Auteurs"
+
+[portfolio_abstract]
+other = "Résumé"
+
+[portfolio_topics]
+other = "Thèmes"
+
+[portfolio_paper_link]
+other = "Lien de l'article"
+
+[portfolio_preview]
+other = "Aperçu"
+
+[portfolio_previous_slide]
+other = "Réalisation précédente"
+
+[portfolio_next_slide]
+other = "Réalisation suivante"
+
+[portfolio_slide_label]
+other = "Diapositive {{ .Index }} : {{ .Title }}"
+
+[portfolio_select_slide]
+other = "Sélectionner une diapositive"
+
+[portfolio_expand_photo]
+other = "Agrandir la photo {{ .Title }}"
+
+[portfolio_close_dialog]
+other = "Fermer la fenêtre"
+
+[portfolio_social_profiles]
+other = "Profils sociaux"
+
+[portfolio_filter_skills]
+other = "Filtrer les compétences"
+
+[portfolio_filter_projects]
+other = "Filtrer les projets"
+
+[portfolio_filter_publications]
+other = "Filtrer les publications"
+
+[portfolio_github]
+other = "GitHub"
+
+[portfolio_stars_label]
+other = "Étoiles GitHub"
+
+[portfolio_website]
+other = "Site web"
+
+[portfolio_view_post]
+other = "Voir l'article"
+
+[portfolio_back_to_top]
+other = "Haut de page"
+
+[portfolio_experience_highlights]
+other = "Expérience d'ingénierie"
+
+[portfolio_project_highlights]
+other = "Projets phares"
+
+[portfolio_cert_highlights]
+other = "Certifications vérifiées"
+
+[portfolio_pub_highlights]
+other = "Publications de recherche"
+
+[portfolio_skill_highlights]
+other = "Compétences techniques"
+
+[portfolio_highlights_label]
+other = "Points forts du portfolio"
+
+[portfolio_timeline_companies]
+other = "{{ .Count }} entreprises"
+
+[portfolio_positions_count]
+other = "{{ .Count }} postes"
+
+[portfolio_filter_status]
+other = "{{ .Count }} éléments affichés pour {{ .Filter }}"

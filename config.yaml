@@ -1,23 +1,37 @@
 baseURL: https://toha-jmxpsx.netlify.app/
-languageCode: en-us
-title: JMXPSX
+locale: en-us
+title: John Michael Go
+theme: toha
 
 # Manage languages
 # For any more details, you can check the official documentation: https://gohugo.io/content-management/multilingual/
 languages:
   en:
-    languageName: English
+    locale: en
+    label: English
     weight: 1
 
-# Control TOC depth
-markup:
-  tableOfContents:
-    startLevel: 2
-    endLevel: 6
-    ordered: false
+# The site is a single data-driven page, so skip empty tag/category/feed pages.
+disableKinds: [taxonomy, term, rss]
 
-# Enable global emoji support
-enableEmoji: true
+# Tailwind compiles only the classes Hugo actually rendered, which it reads
+# from hugo_stats.json. Everything in this block is required by the modern theme.
+build:
+  buildStats:
+    enable: true
+  cachebusters:
+    - source: 'assets/notwatching/hugo_stats\.json'
+      target: css
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: hugo_stats.json
+      target: assets/notwatching/hugo_stats.json
+      disableWatch: true
+security:
+  exec:
+    allow: ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
 
 # Always re-download remote resources (the projects Google Sheet) on every
 # build instead of reusing a cached copy.
@@ -42,16 +56,25 @@ params:
     # favicons to 42px wide — so this stays sharp at every size.
     favicon: "/images/favicon.svg"
 
-  # GitHub repo URL of your site
-  gitRepo: https://github.com/hugo-toha/hugo-toha.github.io
+  home:
+    layout: portfolio
 
-  # specify whether you want to write some blog posts or not
-  enableBlogPost: false
+  features:
+    componentsDesign:
+      enable: true
+    portfolio:
+      enable: true
+      modern:
+        enable: true
+        navigation: bar # bar (sticky top menu) | rail (side menu on desktop)
+        hero:
+          style: photo # photo | surface (plain color)
+        search:
+          enable: true
+    blog:
+      enable: false
+    notes:
+      enable: false
 
-  # specify whether you want to show Table of Contents in reading page
-  enableTOC: true
-
-  # Provide newsletter configuration. This feature hasn't been implemented yet.
-  # Currently, you can just hide it from the footer.
-  newsletter:
+  footer:
     enable: true

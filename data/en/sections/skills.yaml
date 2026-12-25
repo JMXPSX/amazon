@@ -7,45 +7,76 @@ section:
   showOnNavbar: true
   # Can optionally hide the title in sections
   # hideTitle: true
+  filter: true
+
+# Filter buttons. Each "filter" matches the "categories" of the skills below.
+buttons:
+  - name: All
+    filter: all
+  - name: Backend
+    filter: backend
+  - name: Frontend
+    filter: frontend
+  - name: Cloud & DevOps
+    filter: cloud
+  - name: AI
+    filter: ai
+  - name: Quality
+    filter: quality
+  - name: Other
+    filter: other
 
 # Your Skills.
 # Give a summary of you each skill in the summary section.
 skills:
   - name: Languages
+    categories: [backend, frontend]
     summary: "Java 17 / 11 / 8 (12+ years), JavaScript (ES6+), TypeScript, SQL, PL/SQL, Python, Bash — object-oriented design, SOLID, design patterns (MVC / DAO), multithreading and concurrency"
 
   - name: Backend & Architecture
+    categories: [backend]
     summary: "Spring Boot, Spring Framework (MVC, Data, Core), Spring Security, Spring Cloud Gateway, Hibernate, JPA, J2EE, Maven — REST design and versioning, microservice decomposition, OpenAPI / Swagger, OAuth2, JWT, webhook integration with signature validation and idempotency"
 
   - name: Node.js
+    categories: [backend]
     summary: "Production Node.js backend services and npm — REST endpoint design, service and module structure, async patterns, request validation and error handling, unit and integration testing"
 
   - name: Frontend
+    categories: [frontend]
     summary: "React, Redux, TypeScript, JavaScript (ES6+), HTML5, CSS3 — component-driven responsive interfaces, client-side state management, REST integration"
 
   - name: Databases
+    categories: [backend]
     summary: "Oracle Database (SQL, PL/SQL, stored procedures, schema and index design, execution plans, query tuning), PostgreSQL, MySQL, MongoDB, DynamoDB"
 
   - name: Cloud — AWS
+    categories: [cloud]
     summary: "EC2, ECS, ECR, Lambda, S3, RDS, API Gateway, IAM, VPC, CloudWatch, Bedrock, Textract — VPC subnets and security groups, IAM policy design, ALB / ELB target groups, TLS termination, metrics, log tracing and alarms"
 
   - name: Applied GenAI
+    categories: [ai, cloud]
     summary: "AWS Bedrock with Anthropic Claude — retrieval-augmented generation, multi-modal inference, prompt engineering, taken from prototype through stakeholder demo into deployed production services; AWS Textract extraction with field-level confidence scoring and human-in-the-loop review routing"
 
   - name: DevOps & Delivery
+    categories: [cloud]
     summary: "Docker, Kubernetes, Jenkins, GitLab CI, Git / GitHub pull-request workflow, Maven — containerized build, test and deploy pipelines across Dev, Staging and Production; Linux / RHEL administration and production troubleshooting"
 
   - name: Performance & Troubleshooting
+    categories: [quality]
     summary: "JVM memory, garbage collection and tuning; SQL and index tuning, N+1 and fetch-strategy remediation; production log and system-message analysis, resource utilization analysis, root-cause isolation and incident resolution"
 
   - name: Testing & Quality
+    categories: [quality]
     summary: "JUnit, Mockito, Selenium WebDriver, Cucumber — unit, integration and automated regression suites, test-driven development, test data preparation, behaviour-level UI regression with screenshot capture, peer code review"
 
   - name: Identity & Systems Administration
+    categories: [other]
     summary: "Windows Server and Active Directory (users, groups, permissions), Google Workspace admin console (user lifecycle, groups, organizational units), identity and access management"
 
   - name: Virtual Assistance
+    categories: [other]
     summary: "Product Research, Listing Creation, Supplier Sourcing, Inventory Management, Amazon Copywriting, Amazon Sponsored Ads"
 
   - name: Earlier Technologies
+    categories: [other]
     summary: "2013–2020, historical: AngularJS 1.6, jQuery, ExtJS, VueJS, JSP / Servlets, Struts2, AJAX, Apache Tomcat, Apache POI, Pentaho, Jasper Reports, SOAP UI, Postman, HPALM, Oracle Banking Platform, WordPress, Joomla, Hugo, Adobe Photoshop"

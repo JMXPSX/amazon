@@ -1,3 +1,24 @@
-<div class="alert alert-{{ .Get "type"}}">
-    <strong>{{.Inner | markdownify }}</strong>
+{{- if partial "helpers/is-modern-page.html" .Page -}}
+{{- $type := .Get "type" | default "info" -}}
+{{- $toneMap := dict "info" "info" "success" "success" "warning" "warning" "danger" "danger" "primary" "info" "secondary" "info" "dark" "info" "light" "info" -}}
+{{- $tone := index $toneMap $type | default $type -}}
+{{- partial "components/callout.html" (dict "tone" $tone "content" (.Page.RenderString (dict "display" "block") .Inner)) -}}
+{{- else -}}
+{{ $type := .Get "type"}}
+{{ $icon := "alert-circle"}}
+{{ if eq $type "success" }}
+    {{ $icon = "check-circle"}}
+{{ else if eq $type "warning" }}
+    {{ $icon = "alert-triangle"}}
+{{ else if eq $type "danger" }}
+    {{ $icon = "alert-octagon"}}
+{{ else if eq $type "info" }}
+    {{ $icon = "info"}}
+{{ end }}
+
+<div class="alert {{ $type }}">
+    <span><i data-feather="{{$icon}}"></i></span>
+    <span><strong>{{.Inner | markdownify }}</strong></span>
 </div>
+
+{{- end -}}

@@ -8,6 +8,12 @@ other = "Posts"
 [toc_heading]
 other = "Contenido"
 
+[tags]
+other = "Etiquetas"
+
+[categories]
+other = "Categorías"
+
 [at]
 other = "en"
 
@@ -33,7 +39,7 @@ other = "Subscribirse"
 other = "Ingrese email"
 
 [newsletter_warning]
-other = "Jamás compartiremos tus datos con alguién mas"
+other = "Al ingresar su dirección de correo electrónico, acepta recibir el boletín de este sitio web."
 
 [submit]
 other = "Enviar"
@@ -46,6 +52,9 @@ other = "Anterior"
 
 [next]
 other = "Siguiente"
+
+[share_on]
+other = "Compartir en"
 
 [improve_this_page]
 other = "Mejorar esta página"
@@ -71,5 +80,344 @@ other = "Crédito obtenido"
 [extracurricular_activities]
 other = "Actividades extracurriculares"
 
-[see_more]
+[show_more]
 other = "Ver más"
+
+[show_less]
+other = "Muestra menos"
+
+[responsibilities]
+other = "Responsabilidades:"
+
+[present]
+other = "Presente"
+
+[comments_javascript]
+other = "Por favor, activa JavaScript para ver el"
+
+[comments_by]
+other = "comentarios cortesía de"
+
+[read]
+other = "Leer"
+
+[project_star]
+other = "Favorito"
+
+[project_details]
+other = "Detalles"
+
+[publication_doi]
+other = "DOI"
+
+[publication_arxiv]
+other = "arXiv"
+
+[err_404]
+other = "La página que estás buscando no está aquí (todavía)"
+
+[more]
+other = "Más"
+
+[view_certificate]
+other = "Ver Certificado"
+
+[notes]
+other = "Notas"
+
+[disclaimer_text]
+other = "Aviso de responsabilidad"
+
+[search]
+other = "Búsqueda"
+
+[minute]
+one = "minuto"
+other = "minutos"
+
+[load_more_posts]
+other = "Cargar más publicaciones"
+
+[loading_posts]
+other = "Cargando publicaciones…"
+
+[posts_loaded]
+other = "Se han cargado más publicaciones."
+
+[all_posts_loaded]
+other = "Se han cargado todas las publicaciones."
+
+[posts_load_error]
+other = "No se pudieron cargar más publicaciones. Inténtalo de nuevo o usa los enlaces de página de abajo."
+
+# Code panel labels fall back to English until translated.
+[code_block_code]
+other = "Code"
+
+[code_block_copy]
+other = "Copy"
+
+[code_block_copied]
+other = "Copied!"
+
+[code_block_copy_error]
+other = "Copy failed. Try again."
+
+[code_block_show_all]
+one = "Show all {{ .Count }} line"
+other = "Show all {{ .Count }} lines"
+
+[code_block_show_less]
+other = "Show fewer lines"
+
+[skill_details_view]
+other = "View details"
+
+[skill_details_close]
+other = "Close skill details"
+
+[skill_details_within]
+other = "Within {{ .Name }}"
+
+
+# Documentation controls.
+[docs_overview]
+other = "Vista general"
+
+[docs_page_navigation]
+other = "Navegación entre páginas"
+
+[docs_previous]
+other = "Anterior"
+
+[docs_next]
+other = "Siguiente"
+
+[docs_skip_content]
+other = "Saltar al contenido"
+
+[docs_navigation]
+other = "Navegación de la documentación"
+
+[docs_dark_mode]
+other = "Modo oscuro"
+
+[docs_breadcrumb]
+other = "Ruta de navegación"
+
+[docs_on_this_page]
+other = "En esta página"
+
+[docs_get_started]
+other = "Explorar la documentación"
+
+[docs_search]
+other = "Buscar en la documentación"
+
+
+[docs_search_placeholder]
+other = "Buscar páginas…"
+
+
+[docs_search_loading]
+other = "Buscando…"
+
+
+[docs_search_empty]
+other = "No hay páginas coincidentes."
+
+
+[docs_search_results]
+other = "Las páginas coincidentes aparecen debajo."
+
+
+[docs_search_error]
+other = "La búsqueda no está disponible. Inténtalo de nuevo."
+
+
+[docs_search_retry]
+other = "Reintentar"
+
+
+[docs_search_no_script]
+other = "La búsqueda requiere JavaScript. Usa los enlaces de navegación."
+
+
+[docs_edit_page]
+other = "Editar esta página"
+
+[docs_search_close]
+other = "Cerrar la búsqueda"
+
+[docs_search_escape]
+other = "Esc"
+
+[blog_recent_posts]
+other = "Recent posts"
+
+[blog_topics]
+other = "Topics"
+
+[blog_all_posts]
+other = "All"
+
+[blog_see_all]
+other = "See all posts"
+
+[blog_start_series]
+other = "Empezar la serie"
+
+[blog_empty]
+other = "No posts yet."
+
+[blog_navigation]
+other = "Blog navigation"
+
+[blog_feed]
+other = "RSS feed"
+
+[blog_archive_browse]
+other = "Explorar el blog"
+
+[blog_archive_all_posts]
+other = "Todas las entradas"
+
+[blog_post_date]
+other = "Fecha"
+
+[blog_reading_time]
+other = "Tiempo de lectura"
+
+[blog_post_title]
+other = "Título"
+
+[series]
+other = "Series"
+
+[blog_all_series]
+other = "Todas las series"
+
+[blog_post_count]
+one = "{{ .Count }} entrada"
+other = "{{ .Count }} entradas"
+
+[blog_topics_empty]
+other = "Todavía no hay temas."
+
+[blog_series_position]
+other = "Parte {{ .Part }} de {{ .Total }}"
+
+
+[portfolio_navigation]
+other = "Secciones del portafolio"
+
+[portfolio_section_label]
+other = "Sección"
+
+[portfolio_currently]
+other = "Actualmente"
+
+[portfolio_full_timeline]
+other = "Trayectoria completa"
+
+[portfolio_contributions]
+other = "Contribuciones clave"
+
+[portfolio_soft_skills]
+other = "Habilidades blandas"
+
+[portfolio_certifications]
+other = "Certificaciones"
+
+[portfolio_verified]
+other = "Credencial verificada"
+
+[portfolio_verified_on]
+other = "Verificado en {{ .Issuer }}"
+
+[portfolio_authors]
+other = "Autores"
+
+[portfolio_abstract]
+other = "Resumen"
+
+[portfolio_topics]
+other = "Temas"
+
+[portfolio_paper_link]
+other = "Enlace del artículo"
+
+[portfolio_preview]
+other = "Vista previa"
+
+[portfolio_previous_slide]
+other = "Logro anterior"
+
+[portfolio_next_slide]
+other = "Siguiente logro"
+
+[portfolio_slide_label]
+other = "Diapositiva {{ .Index }}: {{ .Title }}"
+
+[portfolio_select_slide]
+other = "Seleccionar diapositiva"
+
+[portfolio_expand_photo]
+other = "Ampliar foto {{ .Title }}"
+
+[portfolio_close_dialog]
+other = "Cerrar diálogo"
+
+[portfolio_social_profiles]
+other = "Perfiles sociales"
+
+[portfolio_filter_skills]
+other = "Filtrar habilidades"
+
+[portfolio_filter_projects]
+other = "Filtrar proyectos"
+
+[portfolio_filter_publications]
+other = "Filtrar publicaciones"
+
+[portfolio_github]
+other = "GitHub"
+
+[portfolio_stars_label]
+other = "Estrellas en GitHub"
+
+[portfolio_website]
+other = "Sitio web"
+
+[portfolio_view_post]
+other = "Ver artículo"
+
+[portfolio_back_to_top]
+other = "Volver arriba"
+
+[portfolio_experience_highlights]
+other = "Experiencia en ingeniería"
+
+[portfolio_project_highlights]
+other = "Proyectos destacados"
+
+[portfolio_cert_highlights]
+other = "Certificaciones verificadas"
+
+[portfolio_pub_highlights]
+other = "Publicaciones de investigación"
+
+[portfolio_skill_highlights]
+other = "Habilidades técnicas"
+
+[portfolio_highlights_label]
+other = "Resumen del portafolio"
+
+[portfolio_timeline_companies]
+other = "{{ .Count }} empresas"
+
+[portfolio_positions_count]
+other = "{{ .Count }} cargos"
+
+[portfolio_filter_status]
+other = "Mostrando {{ .Count }} elementos para {{ .Filter }}"

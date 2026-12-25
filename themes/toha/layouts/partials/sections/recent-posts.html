@@ -3,15 +3,37 @@
   {{ $sectionID = .section.id }}
 {{ end }}
 
+{{ $numShow := 3}}
+{{ if .section.numShow }}
+  {{ $numShow = .section.numShow }}
+{{ end }}
+
+
 <div class="container-fluid anchor pb-5 recent-posts-section" id="{{ $sectionID }}">
   {{ if not (.section.hideTitle) }}
-    <h1 class="text-center">{{ .section.name }}</h1>
+    <h1 class="text-center">
+        {{ .section.name }}</h1>
+  {{ else }}
+    <h1 class="text-center" style="display: none">
+        {{ .section.name }}</h1>
   {{ end }}
   <div class="container">
     <div class="row" id="recent-post-cards">
-      {{ range first 3 (where site.RegularPages.ByDate.Reverse "Type" "in" site.Params.mainSections )}}
-        {{ partial "cards/recent-post.html" . }}
+      {{ $blogSection := site.Params.features.blog.section | default "posts" }}
+      {{ $posts := where (where site.RegularPages.ByDate.Reverse "Type" $blogSection ) "Layout" "!=" "search" }}
+      {{ $posts = where $posts "Params.hidden" "!=" true }}
+      {{ range first $numShow $posts }}
+        {{ partial "cards/post.html" . }}
       {{ end }}
     </div>
   </div>
+  {{ if (.section.showMoreButton) }}
+  <div class="container" style="
+  display: flex;
+  align-items: center;
+  justify-content: center;">
+    <a href="/{{ $blogSection }}/" title="Show More" class="float-end btn btn-outline-info btn-sm" >
+    {{ i18n "show_more"}}</a>
+  </div>
+  {{ end }}
 </div>

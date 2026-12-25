@@ -1,0 +1,12 @@
+{{- /* Self-contained modern 404. The theme's own 404 needs its classic bundles. */ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default site.Language.Lang }}" class="portfolio-modern-root">
+{{ partial "portfolio/modern/head.html" (dict "page" .) }}
+<body class="portfolio-modern min-h-screen bg-background text-foreground antialiased" x-data="modernShell">
+  <main class="section-inner" style="text-align:center; padding-block:25vh;">
+    <h1 class="hero-title">404</h1>
+    <p>{{ i18n "err_404" }}</p>
+    <p style="margin-top:1.5rem;"><a class="pf-btn" href="{{ site.Home.RelPermalink }}">{{ i18n "home" }}</a></p>
+  </main>
+</body>
+</html>

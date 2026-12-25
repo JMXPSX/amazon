@@ -1,0 +1,382 @@
+# More documentation here: https://github.com/nicksnyder/go-i18n
+[home]
+other = "ホーム"
+
+[posts]
+other = "記事"
+
+[toc_heading]
+other = "目次"
+
+[tags]
+other = "タグ"
+
+[categories]
+other = "カテゴリ"
+
+[resume]
+other = "職務経歴書"
+
+[navigation]
+other = "メニュー"
+
+[contact_me]
+other = "連絡先"
+
+[email]
+other = "メール"
+
+[phone]
+other = "電話番号"
+
+[newsletter_text]
+other = "メールで最新情報を受け取る"
+
+[newsletter_input_placeholder]
+other = "ここにメールアドレスを入力"
+
+[newsletter_warning]
+other = "メールアドレスを入力すると、このウェブサイトのニュースレターを受け取ることに同意したことになります。"
+
+[submit]
+other = "登録"
+
+[hugoAttributionText]
+other = "搭載"
+
+[prev]
+other = "前"
+
+[next]
+other = "次"
+
+# [share_on]
+# other = "Share on"
+
+[improve_this_page]
+other = "編集リクエストを送る"
+
+[out_of]
+other = "のうち"
+
+[publications]
+other = "出版物"
+
+[taken_courses]
+other = "受講したコース"
+
+[course_name]
+other = "コース名"
+
+[total_credit]
+other = "合計クレジット"
+
+[obtained_credit]
+other = "取得したクレジット"
+
+[extracurricular_activities]
+other = "課外活動"
+
+[show_more]
+other = "続きを見る"
+
+[show_less]
+other = "表示を減らす"
+
+# [responsibilities]
+# other = "Responsibilities:"
+
+# [present]
+# other = "Present"
+
+# [comments_javascript]
+# other = "Please enable JavaScript to view the"
+
+# [comments_by]
+# other = "comments powered by"
+
+# [read]
+# other = "Read"
+
+# [project_star]
+# other = "Star"
+
+# [project_details]
+# other = "Details"
+
+[publication_doi]
+other = "DOI"
+
+[publication_arxiv]
+other = "arXiv"
+
+# [err_404]
+# other = "The page you are looking for is not there yet."
+
+[more]
+other = "もっと"
+
+[view_certificate]
+other = "ビューの証明書"
+
+[notes]
+other = "ノート"
+
+[disclaimer_text]
+other = "責任通知"
+
+[search]
+other = "検索"
+
+[load_more_posts]
+other = "さらに記事を読み込む"
+
+[loading_posts]
+other = "記事を読み込んでいます…"
+
+[posts_loaded]
+other = "追加の記事を読み込みました。"
+
+[all_posts_loaded]
+other = "すべての記事を読み込みました。"
+
+[posts_load_error]
+other = "記事を読み込めませんでした。もう一度試すか、下のページリンクをご利用ください。"
+
+# Code panel labels fall back to English until translated.
+[code_block_code]
+other = "Code"
+
+[code_block_copy]
+other = "Copy"
+
+[code_block_copied]
+other = "Copied!"
+
+[code_block_copy_error]
+other = "Copy failed. Try again."
+
+[code_block_show_all]
+one = "Show all {{ .Count }} line"
+other = "Show all {{ .Count }} lines"
+
+[code_block_show_less]
+other = "Show fewer lines"
+
+[skill_details_view]
+other = "View details"
+
+[skill_details_close]
+other = "Close skill details"
+
+[skill_details_within]
+other = "Within {{ .Name }}"
+
+
+# Documentation controls (English fallback; translations welcome).
+[docs_overview]
+other = "Overview"
+
+[docs_page_navigation]
+other = "Page navigation"
+
+[docs_previous]
+other = "Previous"
+
+[docs_next]
+other = "Next"
+
+[docs_skip_content]
+other = "Skip to content"
+
+[docs_navigation]
+other = "Documentation navigation"
+
+[docs_dark_mode]
+other = "Dark mode"
+
+[docs_breadcrumb]
+other = "Breadcrumb"
+
+[docs_on_this_page]
+other = "On this page"
+
+[docs_get_started]
+other = "Explore the documentation"
+
+[docs_search]
+other = "Search documentation"
+
+
+[docs_search_placeholder]
+other = "Search pages…"
+
+
+[docs_search_loading]
+other = "Searching…"
+
+
+[docs_search_empty]
+other = "No matching pages."
+
+
+[docs_search_results]
+other = "Matching pages are listed below."
+
+
+[docs_search_error]
+other = "Search is unavailable. Please try again."
+
+
+[docs_search_retry]
+other = "Try again"
+
+
+[docs_search_no_script]
+other = "Search requires JavaScript. Browse the navigation links below."
+
+
+[docs_edit_page]
+other = "Edit this page"
+
+[docs_search_close]
+other = "Close search"
+
+[docs_search_escape]
+other = "Esc"
+
+[blog_recent_posts]
+other = "Recent posts"
+
+[blog_topics]
+other = "Topics"
+
+[blog_all_posts]
+other = "All"
+
+[blog_see_all]
+other = "See all posts"
+
+[blog_empty]
+other = "No posts yet."
+
+[blog_navigation]
+other = "Blog navigation"
+
+[blog_feed]
+other = "RSS feed"
+
+
+[portfolio_navigation]
+other = "Portfolio sections"
+
+[portfolio_section_label]
+other = "Section"
+
+[portfolio_currently]
+other = "Currently"
+
+[portfolio_full_timeline]
+other = "Full career timeline"
+
+[portfolio_contributions]
+other = "Key contributions"
+
+[portfolio_soft_skills]
+other = "Soft skills"
+
+[portfolio_certifications]
+other = "Certifications"
+
+[portfolio_verified]
+other = "Verified credential"
+
+[portfolio_verified_on]
+other = "Verified on {{ .Issuer }}"
+
+[portfolio_authors]
+other = "Authors"
+
+[portfolio_abstract]
+other = "Abstract"
+
+[portfolio_topics]
+other = "Topics"
+
+[portfolio_paper_link]
+other = "Paper URL"
+
+[portfolio_preview]
+other = "Preview"
+
+[portfolio_previous_slide]
+other = "Previous achievement"
+
+[portfolio_next_slide]
+other = "Next achievement"
+
+[portfolio_slide_label]
+other = "Slide {{ .Index }}: {{ .Title }}"
+
+[portfolio_select_slide]
+other = "Select achievement slide"
+
+[portfolio_expand_photo]
+other = "Expand {{ .Title }} photo"
+
+[portfolio_close_dialog]
+other = "Close dialog"
+
+[portfolio_social_profiles]
+other = "Social profiles"
+
+[portfolio_filter_skills]
+other = "Filter skills"
+
+[portfolio_filter_projects]
+other = "Filter projects"
+
+[portfolio_filter_publications]
+other = "Filter publications"
+
+[portfolio_github]
+other = "GitHub"
+
+[portfolio_stars_label]
+other = "GitHub stars"
+
+[portfolio_website]
+other = "Website"
+
+[portfolio_view_post]
+other = "View post"
+
+[portfolio_back_to_top]
+other = "Back to top"
+
+[portfolio_experience_highlights]
+other = "Engineering Experience"
+
+[portfolio_project_highlights]
+other = "Featured Projects"
+
+[portfolio_cert_highlights]
+other = "Verified Certifications"
+
+[portfolio_pub_highlights]
+other = "Research Publications"
+
+[portfolio_skill_highlights]
+other = "Technical Skills"
+
+[portfolio_highlights_label]
+other = "Portfolio highlights"
+
+[portfolio_timeline_companies]
+other = "{{ .Count }} companies"
+
+[portfolio_positions_count]
+other = "{{ .Count }} roles"
+
+[portfolio_filter_status]
+other = "Showing {{ .Count }} items for {{ .Filter }}"

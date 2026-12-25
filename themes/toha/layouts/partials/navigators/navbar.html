@@ -1,93 +1,177 @@
-{{/*  default logos  */}}
-{{ $mainLogo := "/images/main-logo.png" }}
-{{ $invertedLogo := "/images/inverted-logo.png" }}
+{{/*  variables for enabling/disabling various features  */}}
+{{ $blogEnabled   := site.Params.features.blog.enable   | default false }}
+{{ $blogTitle   := site.Params.features.blog.title   | default (i18n "posts") }}
+{{ $blogSection := site.Params.features.blog.section | default "posts" }}
+{{ $notesEnabled  := site.Params.features.notes.enable  | default false }}
+{{ $notesTitle := site.Params.features.notes.title  | default (i18n "notes") }}
+{{ $maxVisibleSections   := site.Params.topNavbar.maxVisibleSections   | default 5 }}
+{{ $portfolioLayout := eq (site.Params.home.layout | default "portfolio") "portfolio" }}
+{{ $portfolioHome := and .IsHome $portfolioLayout }}
 
-{{/*  if custom logo is used, them  */}}
+{{/*  keep backward compatibility for blog post  */}}
+{{ if site.Params.enableBlogPost }}
+  {{ $blogEnabled = true }}
+{{ end }}
+
+{{/* by default, don't use any logo */}}
+{{ $mainLogo := "" }}
+{{ $invertedLogo := "" }}
+{{ $darkLogo := "" }}
+
+{{/*  if custom logo has been provided, use them  */}}
 {{ if site.Params.logo.main }}
   {{ $mainLogo = site.Params.logo.main }}
 {{ end }}
 {{ if site.Params.logo.inverted }}
   {{ $invertedLogo = site.Params.logo.inverted }}
 {{ end }}
+{{ if site.Params.logo.dark }}
+  {{ $darkLogo = site.Params.logo.dark }}
+{{ end }}
 
 {{/* resize the logos. don't resize svg because it is not supported */}}
-{{ $mainLogo := resources.Get $mainLogo}}
-{{ if and $mainLogo (ne $mainLogo.MediaType.SubType "svg") }}
-  {{ $mainLogo = $mainLogo.Resize "42x" }}
-{{ end }}
-{{ $mainLogo = $mainLogo.RelPermalink}}
-
-{{ $invertedLogo := resources.Get $invertedLogo}}
-{{ if and $invertedLogo (ne $invertedLogo.MediaType.SubType "svg")}}
-  {{ $invertedLogo = $invertedLogo.Resize "42x" }}
-{{ end }}
-{{ $invertedLogo = $invertedLogo.RelPermalink}}
-
-{{ $sections := site.Data.sections }}
-{{ if (index site.Data site.Language.Lang).sections }}
-  {{ $sections = (index site.Data site.Language.Lang).sections }}
+{{ if $mainLogo }}
+  {{ $mainLogo = resources.Get $mainLogo}}
+  {{ if and $mainLogo (not (or (eq $mainLogo.MediaType.SubType "svg") (eq $mainLogo.MediaType.SubType "gif"))) }}
+    {{ $mainLogo = $mainLogo.Resize "42x" }}
+  {{ end }}
+  {{ $mainLogo = $mainLogo.RelPermalink}}
 {{ end }}
 
-<nav class="navbar navbar-expand-xl top-navbar initial-navbar" id="top-navbar">
+{{ if $invertedLogo }}
+  {{ $invertedLogo = resources.Get $invertedLogo}}
+  {{ if and $invertedLogo (not (or (eq $invertedLogo.MediaType.SubType "svg") (eq $invertedLogo.MediaType.SubType "gif"))) }}
+    {{ $invertedLogo = $invertedLogo.Resize "42x" }}
+  {{ end }}
+  {{ $invertedLogo = $invertedLogo.RelPermalink}}
+{{ end }}
+
+{{ if $darkLogo }}
+  {{ $darkLogo = resources.Get $darkLogo}}
+  {{ if and $darkLogo (not (or (eq $darkLogo.MediaType.SubType "svg") (eq $darkLogo.MediaType.SubType "gif"))) }}
+    {{ $darkLogo = $darkLogo.Resize "42x" }}
+  {{ end }}
+  {{ $darkLogo = $darkLogo.RelPermalink}}
+{{ end }}
+
+{{ $logo := $mainLogo }}
+{{ if $portfolioHome }}
+  {{ $logo = $invertedLogo }}
+{{ end }}
+
+{{ $customMenus := site.Params.customMenus }}
+{{ if (index hugo.Data site.Language.Lang).site.customMenus }}
+  {{ $customMenus = (index hugo.Data site.Language.Lang).site.customMenus }}
+{{ end }}
+
+{{ $sections := hugo.Data.sections }}
+{{ if (index hugo.Data site.Language.Lang).sections }}
+  {{ $sections = (index hugo.Data site.Language.Lang).sections }}
+{{ end }}
+{{ if not $portfolioLayout }}{{ $sections = dict }}{{ end }}
+
+{{ $navBarTitle := (index hugo.Data site.Language.Lang).site.navBarTitle }}
+{{ if not $navBarTitle }}
+  {{ $navBarTitle = site.Title }}
+{{ end }}
+
+<nav class="navbar navbar-expand-xl top-navbar shadow {{ if $portfolioHome}}transparent-navbar homepage{{end}}" id="top-navbar">
   <div class="container">
-    <a class="navbar-brand" href="{{ site.BaseURL | relLangURL }}">
-      <!-- <img src="{{ $invertedLogo }}" id="logo"> -->
-      {{- site.Title -}}
+    {{ if not .IsHome }}
+    <button class="navbar-toggler navbar-light" id="sidebar-toggler" type="button">
+      <i data-feather="sidebar"></i>
+    </button>
+    {{ end }}
+    <a class="navbar-brand" href="{{ partial "helpers/get-page-url.html" "" }}">
+      {{ if $logo }}
+        <img src="{{ $logo }}" id="logo" alt="{{ site.Title }}">
+      {{ end }}
+      {{- $navBarTitle -}}
     </a>
     <button
-      class="navbar-toggler navbar-dark"
+      class="navbar-toggler {{if $portfolioHome}}navbar-dark{{else}}navbar-light{{end}}"
       id="navbar-toggler"
       type="button"
-      data-toggle="collapse"
-      data-target="#top-nav-items"
+      data-bs-toggle="collapse"
+      data-bs-target="#top-nav-items"
+      aria-label="menu"
     >
-      <span class="navbar-toggler-icon"></span>
+      <i data-feather="menu"></i>
     </button>
 
-    <div class="collapse navbar-collapse" id="top-nav-items">
-      <ul class="navbar-nav ml-auto">
+    <div class="collapse navbar-collapse dynamic-navbar" id="top-nav-items">
+      <ul class="nav navbar-nav ms-auto">
         <li class="nav-item">
-          <a class="nav-link" href="#home">{{ i18n "home" }}</a>
+          <a class="nav-link" href="{{ if $portfolioHome }}#home{{else}}{{ partial "helpers/get-page-url.html" "" }}{{ if $portfolioLayout }}#home{{ end }}{{end}}">{{ i18n "home" }}</a>
         </li>
         {{ if $sections }}
+          {{ $sectionCount := 1 }}
           {{ range sort $sections "section.weight" }}
             {{ if and (.section.enable) (.section.showOnNavbar)}}
-              {{ $sectionID := replace (lower .section.name) " " "-"  }}
-              {{ if .section.id }}
-                {{ $sectionID = .section.id }}
+              {{ $sectionCount  = add $sectionCount 1}}
+              {{ if le $sectionCount $maxVisibleSections }}
+                <li class="nav-item">
+                  <a class="nav-link" href="{{ partial "helpers/get-section-url.html" . }}">{{ .section.name }}</a>
+                </li>
               {{ end }}
-              <li class="nav-item">
-                <a class="nav-link" href="#{{ $sectionID }}">{{ .section.name }}</a>
-              </li>
             {{ end }}
           {{- end }}
-        {{- end }}
-        {{ $hasCustomMenus:= false }}
-        {{ if and site.Params.customMenus }}
-          {{ if gt (len site.Params.customMenus) 0 }}
-            {{ $hasCustomMenus = true }}
+          {{ if gt $sectionCount $maxVisibleSections }}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{i18n "more" }}</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                {{ $sectionCount := 1 }}
+                {{ range sort $sections "section.weight" }}
+                  {{ if and (.section.enable) (.section.showOnNavbar) }}
+                    {{ $sectionCount  = add $sectionCount 1}}
+                    {{ if gt $sectionCount $maxVisibleSections }}
+                      <a class="dropdown-item" href="{{ partial "helpers/get-section-url.html" . }}">{{ .section.name }}</a>
+                    {{ end }}
+                  {{ end }}
+                {{- end }}
+              </div>
+            </li>
           {{ end }}
+        {{- end }}
+        {{ $shouldAddSeparator:= partial "helpers/add-navbar-separator.html" . }}
+        {{ if $shouldAddSeparator }}
+          <li id="top-navbar-divider" role="separator"></li>
         {{ end }}
-        {{ if (or site.Params.enableBlogPost $hasCustomMenus) }}
-          <div class="dropdown-divider" id="top-navbar-divider"></div>
-        {{ end }}
-        {{ if site.Params.enableBlogPost }}
+        {{ if $blogEnabled }}
           <li class="nav-item">
-            <a class="nav-link" id="blog-link" href="{{ "/posts" | relLangURL }}">{{ i18n "posts" }}</a>
+            <a class="nav-link" id="blog-link" href="{{ partial "helpers/get-page-url.html" $blogSection }}">{{ $blogTitle }}</a>
           </li>
         {{ end }}
-        {{ range  (index site.Data site.Language.Lang).site.customMenus }}
+        {{ if $notesEnabled }}
           <li class="nav-item">
-            <a class="nav-link" href="{{ .url }}">{{ .name }}</a>
+            <a class="nav-link" id="note-link" href="{{ partial "helpers/get-page-url.html" "notes" }}">{{ $notesTitle }}</a>
           </li>
+        {{ end }}
+        {{ range $customMenus }}
+            {{ if (not .hideFromNavbar) }}
+              {{ $menuURL := partial "helpers/get-page-url.html" .url }}
+              <li class="nav-item">
+                <a class="nav-link" href="{{ $menuURL }}">{{ .name }}</a>
+              </li>
+            {{ end }}
         {{ end }}
         {{ if .IsTranslated }}
           {{ partial "navigators/lang-selector.html" . }}
+        {{ end }}
+        {{ if or site.Params.features.darkMode.enable site.Params.features.theme.enable }}
+          {{ partial "navigators/theme-selector.html" . }}
         {{ end }}
       </ul>
     </div>
   </div>
   <!-- Store the logo information in a hidden img for the JS -->
-  <img src="{{ $mainLogo }}" class="d-none" id="main-logo">
-  <img src="{{ $invertedLogo }}" class="d-none" id="inverted-logo">
+  {{ if $mainLogo }}
+    <img src="{{ $mainLogo }}" class="d-none" id="main-logo" alt="Logo">
+  {{ end }}
+  {{ if $invertedLogo }}
+    <img src="{{ $invertedLogo }}" class="d-none" id="inverted-logo" alt="Inverted Logo">
+  {{ end }}
+  {{ if $darkLogo }}
+    <img src="{{ $darkLogo }}" class="d-none" id="dark-logo" alt="Dark Logo">
+  {{ end }}
 </nav>

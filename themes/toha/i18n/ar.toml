@@ -1,0 +1,385 @@
+# More documentation here: https://github.com/nicksnyder/go-i18n
+[home]
+other = "الصفحة الرئيسية"
+
+[posts]
+other = "المنشورات"
+
+[toc_heading]
+other = "قائمة المحتويات"
+
+[tags]
+other = "الوسوم"
+
+[categories]
+other = "الأقسام"
+
+[at]
+other = "at"
+
+[resume]
+other = "سيرتي الذاتية"
+
+[navigation]
+other = "التصفح"
+
+[contact_me]
+other = "اتصل بي:"
+
+[email]
+other = "البريد الإلكتروني"
+
+[phone]
+other = "الهاتف"
+
+[newsletter_text]
+other = "ابق على اتصال من خلال القائمة البريدية"
+
+[newsletter_input_placeholder]
+other = "ادخل بريدك الالكتروني"
+
+[newsletter_warning]
+other = "بإدخال بريدك الإلكتروني، أنت توافق على تلقي رسائل إلكترونية دورية من هذا الموقع."
+
+[submit]
+other = "إرسال"
+
+[hugoAttributionText]
+other = "صنع باستخدام"
+
+[prev]
+other = "السابق"
+
+[next]
+other = "التالي"
+
+[share_on]
+other = "المشاركة على"
+
+[improve_this_page]
+other = "ساعد في تحسين هذه الصفحة"
+
+[out_of]
+other = "من"
+
+[publications]
+other = "المنشورات"
+
+[taken_courses]
+other = "الدروس"
+
+[course_name]
+other = "اسم المادة"
+
+[total_credit]
+other = "العلامة العامة"
+
+[obtained_credit]
+other = "العلامة"
+
+[extracurricular_activities]
+other = "نشاطات خارجية"
+
+[show_more]
+other = "إظهار المزيد"
+
+[show_less]
+other = "إخفاء"
+
+[responsibilities]
+other = "المسؤوليات:"
+
+[present]
+other = "حاليا"
+
+[comments_javascript]
+other = "من فضلك قم بتفعيل جافاسكريب لإظهار"
+
+[comments_by]
+other = "التعليقات موفرة بواسطة"
+
+[read]
+other = "قراءة"
+
+[project_star]
+other = "نجمة"
+
+[project_details]
+other = "التفاصيل"
+
+[publication_doi]
+other = "DOI"
+
+[publication_arxiv]
+other = "arXiv"
+
+[err_404]
+other = "الصفحة التي تبحث عنها ليست بعد هناك."
+
+[more]
+other = "المزيد"
+
+[view_certificate]
+other = "إظهار الشهادة"
+
+[notes]
+other = "ملاحظات"
+
+[disclaimer_text]
+other = "إشعار بالمسؤولية"
+
+[search]
+other = "بحث"
+
+[load_more_posts]
+other = "تحميل المزيد من المقالات"
+
+[loading_posts]
+other = "جارٍ تحميل المقالات…"
+
+[posts_loaded]
+other = "تم تحميل المزيد من المقالات."
+
+[all_posts_loaded]
+other = "تم تحميل جميع المقالات."
+
+[posts_load_error]
+other = "تعذر تحميل المزيد من المقالات. حاول مرة أخرى أو استخدم روابط الصفحات أدناه."
+
+# Code panel labels fall back to English until translated.
+[code_block_code]
+other = "Code"
+
+[code_block_copy]
+other = "Copy"
+
+[code_block_copied]
+other = "Copied!"
+
+[code_block_copy_error]
+other = "Copy failed. Try again."
+
+[code_block_show_all]
+one = "Show all {{ .Count }} line"
+other = "Show all {{ .Count }} lines"
+
+[code_block_show_less]
+other = "Show fewer lines"
+
+[skill_details_view]
+other = "View details"
+
+[skill_details_close]
+other = "Close skill details"
+
+[skill_details_within]
+other = "Within {{ .Name }}"
+
+
+# Documentation controls (English fallback; translations welcome).
+[docs_overview]
+other = "Overview"
+
+[docs_page_navigation]
+other = "Page navigation"
+
+[docs_previous]
+other = "Previous"
+
+[docs_next]
+other = "Next"
+
+[docs_skip_content]
+other = "Skip to content"
+
+[docs_navigation]
+other = "Documentation navigation"
+
+[docs_dark_mode]
+other = "Dark mode"
+
+[docs_breadcrumb]
+other = "Breadcrumb"
+
+[docs_on_this_page]
+other = "On this page"
+
+[docs_get_started]
+other = "Explore the documentation"
+
+[docs_search]
+other = "Search documentation"
+
+
+[docs_search_placeholder]
+other = "Search pages…"
+
+
+[docs_search_loading]
+other = "Searching…"
+
+
+[docs_search_empty]
+other = "No matching pages."
+
+
+[docs_search_results]
+other = "Matching pages are listed below."
+
+
+[docs_search_error]
+other = "Search is unavailable. Please try again."
+
+
+[docs_search_retry]
+other = "Try again"
+
+
+[docs_search_no_script]
+other = "Search requires JavaScript. Browse the navigation links below."
+
+
+[docs_edit_page]
+other = "Edit this page"
+
+[docs_search_close]
+other = "Close search"
+
+[docs_search_escape]
+other = "Esc"
+
+[blog_recent_posts]
+other = "Recent posts"
+
+[blog_topics]
+other = "Topics"
+
+[blog_all_posts]
+other = "All"
+
+[blog_see_all]
+other = "See all posts"
+
+[blog_empty]
+other = "No posts yet."
+
+[blog_navigation]
+other = "Blog navigation"
+
+[blog_feed]
+other = "RSS feed"
+
+
+[portfolio_navigation]
+other = "Portfolio sections"
+
+[portfolio_section_label]
+other = "Section"
+
+[portfolio_currently]
+other = "Currently"
+
+[portfolio_full_timeline]
+other = "Full career timeline"
+
+[portfolio_contributions]
+other = "Key contributions"
+
+[portfolio_soft_skills]
+other = "Soft skills"
+
+[portfolio_certifications]
+other = "Certifications"
+
+[portfolio_verified]
+other = "Verified credential"
+
+[portfolio_verified_on]
+other = "Verified on {{ .Issuer }}"
+
+[portfolio_authors]
+other = "Authors"
+
+[portfolio_abstract]
+other = "Abstract"
+
+[portfolio_topics]
+other = "Topics"
+
+[portfolio_paper_link]
+other = "Paper URL"
+
+[portfolio_preview]
+other = "Preview"
+
+[portfolio_previous_slide]
+other = "Previous achievement"
+
+[portfolio_next_slide]
+other = "Next achievement"
+
+[portfolio_slide_label]
+other = "Slide {{ .Index }}: {{ .Title }}"
+
+[portfolio_select_slide]
+other = "Select achievement slide"
+
+[portfolio_expand_photo]
+other = "Expand {{ .Title }} photo"
+
+[portfolio_close_dialog]
+other = "Close dialog"
+
+[portfolio_social_profiles]
+other = "Social profiles"
+
+[portfolio_filter_skills]
+other = "Filter skills"
+
+[portfolio_filter_projects]
+other = "Filter projects"
+
+[portfolio_filter_publications]
+other = "Filter publications"
+
+[portfolio_github]
+other = "GitHub"
+
+[portfolio_stars_label]
+other = "GitHub stars"
+
+[portfolio_website]
+other = "Website"
+
+[portfolio_view_post]
+other = "View post"
+
+[portfolio_back_to_top]
+other = "Back to top"
+
+[portfolio_experience_highlights]
+other = "Engineering Experience"
+
+[portfolio_project_highlights]
+other = "Featured Projects"
+
+[portfolio_cert_highlights]
+other = "Verified Certifications"
+
+[portfolio_pub_highlights]
+other = "Research Publications"
+
+[portfolio_skill_highlights]
+other = "Technical Skills"
+
+[portfolio_highlights_label]
+other = "Portfolio highlights"
+
+[portfolio_timeline_companies]
+other = "{{ .Count }} companies"
+
+[portfolio_positions_count]
+other = "{{ .Count }} roles"
+
+[portfolio_filter_status]
+other = "Showing {{ .Count }} items for {{ .Filter }}"

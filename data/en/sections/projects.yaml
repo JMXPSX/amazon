@@ -8,14 +8,21 @@ section:
   # Can optionally hide the title in sections
   # hideTitle: true
 
-# filter buttons
-# buttons:
-#   - name: All
-#     filter: "all"
-#   - name: Professional
-#     filter: "professional"
-#   - name: Academic
-#     filter: "academic"
+# Filter buttons. Each "filter" must match a tag used in the Google Sheet;
+# buttons that match no published project are hidden automatically.
+buttons:
+  - name: All
+    filter: all
+  - name: AI Automation
+    filter: ai automation
+  - name: GenAI
+    filter: genai
+  - name: AWS
+    filter: aws
+  - name: Full-Stack
+    filter: full-stack
+  - name: Automation
+    filter: automation
 
 # your projects
 projects:

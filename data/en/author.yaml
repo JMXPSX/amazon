@@ -11,7 +11,6 @@ contactInfo:
 
 # some summary about what you do
 summary:
-  - I am a Senior Full Stack Software Engineer
   - I build REST APIs and microservices in Java and Spring Boot
   - I ship production Node.js, TypeScript and React
   - I deliver applied GenAI on AWS Bedrock and Textract

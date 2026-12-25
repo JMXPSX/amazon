@@ -1,50 +1,96 @@
-<div
-  class="col-sm-12 col-md-6 col-lg-4 p-2 filtr-item"
-  data-category='all, {{ delimit  .tags ","}}'
->
+<div class="col-sm-12 col-md-6 col-lg-4 p-2 filtr-item" data-category='all, {{ delimit  .tags ","}}'>
   <div class="card mt-1">
     <div class="card">
-      <a class="card-header" href="{{ if .repo }}{{ .repo }}{{ else if .url }}{{ .url }}{{ else }}javascript:void(0){{ end }}">
-        <div>
-          <div class="d-flex">
-            {{ if .logo }}
+      {{- $target := .target | default "blank" -}}
+      {{- $targetAttr := "_blank" -}}
+      {{- if eq $target "self" -}}{{- $targetAttr = "_self" -}}{{- end -}}
+      {{- $projectURL := .url -}}
+      {{- if $projectURL -}}
+        {{- $projectURL = partial "helpers/get-page-url.html" $projectURL -}}
+      {{- end -}}
+      <a href="{{ if .repo }}{{ .repo }}{{ else if $projectURL }}{{ $projectURL }}{{ else }}javascript:void(0){{ end }}" {{ if or
+        .repo $projectURL }}target="{{ $targetAttr }}" rel="noopener" {{ end }}>
+        {{ if .image }}
+        <div class="card-head">
+          {{ $imageImage:= resources.Get .image}}
+          {{ if $imageImage }}
+          {{/* svg don't support "Fit" operation */}}
+          {{ if ne $imageImage.MediaType.SubType "svg" }}
+          {{ $imageImage = $imageImage.Fit "500x500" }}
+          {{ end }}
+          <img class="card-img-top" src="{{ $imageImage.RelPermalink }}" alt="{{ .name }}" loading="lazy" {{ if ne
+            $imageImage.MediaType.SubType "svg" }}width="{{ $imageImage.Width }}" height="{{ $imageImage.Height }}" {{
+            end }} />
+          {{ end }}
+        </div>
+        {{ end }}
+        <div class="card-header">
+          <div>
+            <div class="d-flex">
+              {{ if .logo }}
 
-            {{ $logoImage:= resources.Get .logo}}
-            {{ if $logoImage }}
-            {{ $logoImage := $logoImage.Fit "24x24" }}
+              {{ if eq (len (findRE ".*/.*" .logo) ) 0 }}
 
-            <img class="card-img-xs" src="{{ $logoImage.RelPermalink }}" alt="{{ .name }}" />
-            {{ end }}
-            {{ end }}
-            <h5 class="card-title mb-0">{{ .name }}</h5>
-          </div>
-          <div class="sub-title">
-            <span>{{ .role }}</span>
-            <span>{{ .timeline }}</span>
+              <i style="padding-right: 0.25em" class="{{.logo}} h4"></i>
+
+              {{ else }}
+
+              {{ $logoImage:= resources.Get .logo}}
+              {{ if $logoImage }}
+              {{/* svg don't support "Fit" operation */}}
+              {{ if ne $logoImage.MediaType.SubType "svg" }}
+              {{ $logoImage = $logoImage.Fit "24x24" }}
+              {{ end }}
+              <img class="card-img-xs" src="{{ $logoImage.RelPermalink }}" alt="{{ .name }}" {{ if ne
+                $logoImage.MediaType.SubType "svg" }}width="{{ $logoImage.Width }}" height="{{ $logoImage.Height }}" {{
+                end }} />
+              {{ end }}
+              {{ end }}
+
+              {{ end }}
+
+              <h5 class="card-title mb-0">{{ .name }}</h5>
+            </div>
+            <div class="sub-title">
+              <span>{{ .role }}</span>
+              <span>{{ .timeline }}</span>
+            </div>
           </div>
         </div>
       </a>
-      <div class="card-body text-justify pt-1 pb-1">
+      <div class="card-body text-justify pt-1 pb-2">
         <p>{{ .summary | markdownify }}</p>
-        <span class="float-right">
-          {{ if .repo }}
-          <a
-            class="github-button-inactive"
-            href="{{ .repo }}"
-            data-icon="octicon-standard"
-            data-show-count="true"
-            aria-label="Star {{ .name }}"
-            >Star</a
-          >
-          {{ else if .url }}
-          <a
-            class="btn btn-outline-info btn-sm mb-2"
-            href="{{ .url }}"
-            target="#"
-            >Details</a
-          >
+        <!-- Display project card technology tags -->
+        <div class="project-card-footer">
+          {{ if .tags }}
+          <div class="project-tags-holder">
+            {{ range $index,$tag:= .tags }}
+            {{ if $.linkTags }}
+            <a href="{{ partial "helpers/get-page-url.html" (printf "/tags/%s/" (urlize $tag)) }}">
+              <span class="btn badge btn-info">
+                {{ $tag }}
+              </span>
+            </a>
+            {{ else }}
+            <span class="btn badge btn-info">
+              {{ $tag }}
+            </span>
+            {{ end }}
+            {{ end }}
+          </div>
           {{ end }}
-        </span>
+          <div class="project-btn-holder">
+            {{ if .repo }}
+            <!-- Place this tag where you want the button to render. -->
+            <a class="github-button project-btn d-none" href="{{ .repo }}" data-icon="octicon-standard"
+              data-show-count="true" aria-label="Star {{ .name }}">{{ i18n "project_star" }}</a>
+            {{ else if $projectURL }}
+            <span>
+              <a class="btn btn-outline-info btn-sm" href="{{ $projectURL }}" target="{{ $targetAttr }}" rel="noopener">{{ i18n "project_details" }}</a>
+            </span>
+            {{ end }}
+          </div>
+        </div>
       </div>
     </div>
   </div>

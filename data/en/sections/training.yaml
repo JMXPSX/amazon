@@ -1,0 +1,55 @@
+# section information
+section:
+  name: Training
+  id: training
+  template: sections/education.html # reuses the education cards
+  enable: true
+  weight: 7
+  showOnNavbar: true
+
+degrees:
+  - name: AWS training and cloud-computing workshops
+    icon: fa-cloud
+    timeframe: 2019
+    institution:
+      name: Amazon Web Services
+
+  - name: "Selenium Training — automating functional testing with Selenium and Cucumber."
+    icon: fa-vial
+    timeframe: Oct 2017
+    institution:
+      name: Accenture
+      url: "https://www.accenture.com"
+
+  - name: "Computer Hardware Servicing and Consumer Electronics Servicing — hardware, network troubleshooting and electronics for Raspberry Pi and Arduino development."
+    icon: fa-microchip
+    timeframe: Nov 2016 – Jan 2017
+    institution:
+      name: Xavier Technical Training Center
+
+  - name: "Java Code Analysis and Performance Tuning — application response time, high-volume reliability and low-latency behavior."
+    icon: fa-tachometer-alt
+    timeframe: Nov 2015
+    institution:
+      name: Accenture
+      url: "https://www.accenture.com"
+
+  - name: "Mobile Software Development — co-developed a Java ME crowd-based delivery prototype for a logistics system."
+    icon: fa-mobile-alt
+    timeframe: Oct – Dec 2013
+    institution:
+      name: University of the Philippines ITDC
+      url: "https://itdc.up.edu.ph"
+
+  - name: "Java Software Course — built a five-person team desktop application for the TESDA Registry of Certified Workers division in Java, MySQL and Jasper Reports."
+    icon: fa-coffee
+    timeframe: Jan – Feb 2013
+    institution:
+      name: TESDA Taguig
+      url: "https://www.tesda.gov.ph"
+
+  - name: Visual Basic 6 Course
+    icon: fa-code
+    timeframe: Apr 2003
+    institution:
+      name: Informatics

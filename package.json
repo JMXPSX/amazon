@@ -1,0 +1,11 @@
+{
+  "name": "john-michael-go-portfolio",
+  "private": true,
+  "description": "Build-time dependencies of the Toha modern layout (Tailwind CSS and Alpine.js).",
+  "dependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "alpinejs": "3.17.6",
+    "fuse.js": "^7.5.0",
+    "tailwindcss": "4.3.5"
+  }
+}

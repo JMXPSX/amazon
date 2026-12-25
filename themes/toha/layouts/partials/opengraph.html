@@ -1,0 +1,23 @@
+{{ $title := .Params.title | default (index hugo.Data site.Language.Lang).site.openGraph.title | default site.Title }}
+{{ $type := .Params.type | default (index hugo.Data site.Language.Lang).site.openGraph.type | default "website" }}
+{{ if and site.Params.features.docs.enable (eq .Type "docs") }}
+  {{ $type = cond .IsPage "article" "website" }}
+{{ end }}
+{{ $description := .Params.description | default (index hugo.Data site.Language.Lang).site.openGraph.description |
+default (index hugo.Data site.Language.Lang).site.description }}
+{{ $url := .Permalink | default (index hugo.Data site.Language.Lang).site.openGraph.url | default site.BaseURL }}
+
+<!-- ============ open graph tags ========== -->
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:type" content="{{ $type }}" />
+<meta property="og:description" content="{{ $description }}" />
+{{- $image := "" -}}
+{{- with .Params.images -}}
+  {{- $image = index . 0 -}}
+{{- else -}}
+  {{- $image = (index hugo.Data site.Language.Lang).site.openGraph.image | default (index hugo.Data site.Language.Lang).author.image -}}
+{{- end -}}
+{{- with $image }}
+  <meta property="og:image" content="{{ partial "helpers/get-image-url.html" (dict "context" $ "path" .) }}">
+{{- end }}
+<meta property="og:url" content="{{ $url }}">

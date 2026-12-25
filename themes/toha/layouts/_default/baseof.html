@@ -1,19 +1,41 @@
+{{- $features := .Site.Params.features | default dict -}}
+{{- $modernPortfolio := and (eq (.Site.Params.home.layout | default "portfolio") "portfolio") $features.portfolio.modern.enable -}}
+{{- $archiveEnabled := $modernPortfolio -}}
+{{- with $features.blog }}{{ with .archive }}{{ if and (reflect.IsMap .) (isset . "enable") }}{{ $archiveEnabled = eq .enable true }}{{ end }}{{ end }}{{ end -}}
+{{- $postEnabled := $modernPortfolio -}}
+{{- with $features.blog }}{{ with .post }}{{ if and (reflect.IsMap .) (isset . "enable") }}{{ $postEnabled = eq .enable true }}{{ end }}{{ end }}{{ end -}}
+{{- if and $features.docs.enable (or (eq .Type "docs") (and (eq .Kind "404") (eq .Site.Params.home.layout "docs"))) -}}
+  {{- partial "docs/page.html" . -}}
+{{- else if $archiveRoot := (and $archiveEnabled (partial "blog/archive-root.html" .)) -}}
+  {{- partial "blog/archive.html" (dict "page" . "root" $archiveRoot) -}}
+{{- else if $postRoot := (and $postEnabled (partial "blog/post-root.html" .)) -}}
+  {{- partial "blog/post.html" (dict "page" . "root" $postRoot) -}}
+{{- else -}}
 <!DOCTYPE html>
-<html>
+<html lang="{{ .Site.Language.Locale | default .Site.Language.Lang }}">
   <head>
     <title>{{ .Page.Title }}</title>
+    <meta name="description" content="{{ partial "helpers/get-description.html" . }}" />
     <!------ ADD COMMON HEADERS -------->
     {{- partial "header.html" . -}}
-
+    {{- partial "opengraph.html" . -}}
+    {{- partial "twitter_cards.html" . -}}
+    {{- partial "robots.html" . -}}
+    {{- partial "structured-data.html" . -}}
     <!------ ADD PAGE SPECIFIC HEADERS ------->
     {{ block "header" . }} {{ end }}
 
-    <!-- ADD GOOGLE ANALYTICS IF ENABLED -->
-    {{ template "_internal/google_analytics.html" . }}
+    <!--================= add analytics if enabled =========================-->
+    {{- partial "analytics.html" . -}}
+    {{ with resources.Get "scripts/core/theme-scheme.js" }}
+    <script>
+     {{ .Content | safeJS }}
+    </script>
+    {{ end }}
   </head>
 
-  <body data-spy="scroll" data-target="#TableOfContents" data-offset="80">
-    <div class="container-fluid bg-dimmed wrapper">
+  <body class="type-{{ .Page.Type }} kind-{{ .Page.Kind }}" data-bs-spy="scroll" data-bs-target="#TableOfContents" data-bs-offset="80">
+    <div class="container-fluid bg-secondary wrapper">
       <!----- ADD NAVBAR --------------->
       {{ block "navbar" . }} {{ end }}
 
@@ -28,12 +50,19 @@
     </div>
 
     <!------- ADD FOOTER ------------>
-    {{- partial "footer.html" . -}}
+    {{ $footerTemplate:= site.Params.footer.template | default "footer.html" }}
+    {{- partial $footerTemplate . -}}
 
     <!------- ADD COMMON SCRIPTS ------->
     {{ partial "scripts.html" . }}
 
     <!------- ADD PAGE SPECIFIC SCRIPTS ------>
     {{ block "scripts" . }} {{ end }}
+
+    <!------ IF WANTED, ADD SUPPORT LINKS -------->
+    {{- partial "misc/support.html" . -}}
+
   </body>
 </html>
+
+{{- end -}}

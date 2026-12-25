@@ -2,10 +2,12 @@
 command = "hugo --gc --minify"
 publish = "public"
 
+[build.environment]
+NODE_VERSION = "22"
+
 [context.production.environment]
 HUGO_ENABLEGITINFO = "true"
 HUGO_ENV           = "production"
-HUGO_THEME         = "toha"
 HUGO_VERSION       = "0.164.0"
 
 [context.split1]

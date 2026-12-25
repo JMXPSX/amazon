@@ -8,6 +8,15 @@ other = "পোষ্ট সমূহ"
 [toc_heading]
 other = "সুচিপত্র"
 
+[tags]
+other = "ট্যাগ সমুহ"
+
+[categories]
+other = "বিভাগ সমুহ"
+
+[at]
+other = "এ"
+
 [resume]
 other = "আমার জীবনবৃত্তান্ত"
 
@@ -30,7 +39,7 @@ other = "ইমেইল নোটিফিকেশান এর মাধ্�
 other = "ইমেইল প্রবেশ করান"
 
 [newsletter_warning]
-other = "আমরা আপনার ইমেল অন্য কারও সাথে শেয়ার করব না।"
+other = "আপনার ইমেইল ঠিকানা প্রবেশের মাধমে আপনি এই ওয়েবসাইটের নিউজ লেটার পেতে সম্মত হচ্ছেন।"
 
 [submit]
 other = "জমা দিন"
@@ -43,6 +52,9 @@ other = "পূর্ববর্তী"
 
 [next]
 other = "পরবর্তী"
+
+[share_on]
+other = "শেয়ার করুন"
 
 [improve_this_page]
 other = "এই পৃষ্ঠাটি উন্নত করুন"
@@ -68,5 +80,339 @@ other = "অর্জিত ক্রেডিট"
 [extracurricular_activities]
 other = "পাঠক্রম বহির্ভূত কার্যক্রম"
 
-[see_more]
-other = "আরো দেখুন"
+[show_more]
+other = "আরো দেখান"
+
+[show_less]
+other = "কম দেখান"
+
+[responsibilities]
+other = "দায়িত্বসমুহ:"
+
+[present]
+other = "বর্তমান"
+
+# [comments_javascript]
+# other = "Please enable JavaScript to view the"
+
+# [comments_by]
+# other = "comments powered by"
+
+[read]
+other = "পড়ুন"
+
+[project_star]
+other = "স্টার"
+
+[project_details]
+other = "বিস্তারিত"
+
+[publication_doi]
+other = "DOI"
+
+[publication_arxiv]
+other = "arXiv"
+
+[err_404]
+other = "আপনি যে পৃষ্ঠাটি খুঁজছেন তা এখনও নেই।"
+
+[more]
+other = "আরো"
+
+[view_certificate]
+other = "সার্টিফিকেট দেখুন"
+
+[notes]
+other = "নোট সমূহ"
+
+[disclaimer_text]
+other = "দায় বিজ্ঞপ্তি"
+
+[search]
+other = "অনুসন্ধান করুন"
+
+[minute]
+other = "মিনিট"
+
+[load_more_posts]
+other = "আরো পোস্ট দেখান"
+
+[loading_posts]
+other = "পোস্ট লোড হচ্ছে…"
+
+[posts_loaded]
+other = "আরো পোস্ট লোড হয়েছে।"
+
+[all_posts_loaded]
+other = "সব পোস্ট লোড হয়েছে।"
+
+[posts_load_error]
+other = "আরো পোস্ট লোড করা যায়নি। আবার চেষ্টা করুন অথবা নিচের পৃষ্ঠার লিংক ব্যবহার করুন।"
+
+[code_block_code]
+other = "কোড"
+
+[code_block_copy]
+other = "কপি করুন"
+
+[code_block_copied]
+other = "কপি হয়েছে!"
+
+[code_block_copy_error]
+other = "কপি হয়নি। আবার চেষ্টা করুন।"
+
+[code_block_show_all]
+other = "সব {{ .Count }} লাইন দেখুন"
+
+[code_block_show_less]
+other = "কম লাইন দেখুন"
+
+[skill_details_view]
+other = "বিস্তারিত দেখুন"
+
+[skill_details_close]
+other = "দক্ষতার বিস্তারিত বন্ধ করুন"
+
+[skill_details_within]
+other = "{{ .Name }} এর অন্তর্ভুক্ত"
+
+
+[docs_overview]
+other = "সংক্ষিপ্ত পরিচয়"
+
+[docs_page_navigation]
+other = "পৃষ্ঠার নেভিগেশন"
+
+[docs_previous]
+other = "পূর্ববর্তী"
+
+[docs_next]
+other = "পরবর্তী"
+
+[docs_skip_content]
+other = "মূল বিষয়বস্তুতে যান"
+
+[docs_navigation]
+other = "ডকুমেন্টেশনের নেভিগেশন"
+
+[docs_dark_mode]
+other = "ডার্ক মোড"
+
+[docs_breadcrumb]
+other = "অবস্থান"
+
+[docs_on_this_page]
+other = "এই পৃষ্ঠায়"
+
+[docs_get_started]
+other = "ডকুমেন্টেশন দেখুন"
+
+[docs_search]
+other = "ডকুমেন্টেশন খুঁজুন"
+
+
+[docs_search_placeholder]
+other = "পৃষ্ঠা খুঁজুন…"
+
+
+[docs_search_loading]
+other = "খোঁজা হচ্ছে…"
+
+
+[docs_search_empty]
+other = "কোনো পৃষ্ঠা মেলেনি।"
+
+
+[docs_search_results]
+other = "মিলে যাওয়া পৃষ্ঠাগুলো নিচে দেওয়া আছে।"
+
+
+[docs_search_error]
+other = "খোঁজা যাচ্ছে না। আবার চেষ্টা করুন।"
+
+
+[docs_search_retry]
+other = "আবার চেষ্টা করুন"
+
+
+[docs_search_no_script]
+other = "খোঁজার জন্য JavaScript প্রয়োজন। নিচের নেভিগেশন লিংকগুলো ব্যবহার করুন।"
+
+
+[docs_edit_page]
+other = "এই পৃষ্ঠা সম্পাদনা করুন"
+
+[docs_search_close]
+other = "খোঁজা বন্ধ করুন"
+
+[docs_search_escape]
+other = "Esc"
+
+[blog_recent_posts]
+other = "সাম্প্রতিক পোস্ট"
+
+[blog_topics]
+other = "বিষয়সমূহ"
+
+[blog_all_posts]
+other = "সব"
+
+[blog_see_all]
+other = "সব পোস্ট দেখুন"
+
+[blog_start_series]
+other = "সিরিজ শুরু করুন"
+
+[blog_empty]
+other = "এখনও কোনো পোস্ট নেই।"
+
+[blog_navigation]
+other = "ব্লগ নেভিগেশন"
+
+[blog_feed]
+other = "আরএসএস ফিড"
+
+[blog_archive_browse]
+other = "ব্লগ দেখুন"
+
+[blog_archive_all_posts]
+other = "সব পোস্ট"
+
+[blog_post_date]
+other = "তারিখ"
+
+[blog_reading_time]
+other = "পড়ার সময়"
+
+[blog_post_title]
+other = "শিরোনাম"
+
+[series]
+other = "সিরিজ"
+
+[blog_all_series]
+other = "সব সিরিজ"
+
+[blog_post_count]
+other = "{{ .Count }}টি পোস্ট"
+
+[blog_topics_empty]
+other = "এখনও কোনো বিষয় নেই।"
+
+[blog_series_position]
+other = "পর্ব {{ .Part }} / {{ .Total }}"
+
+
+[portfolio_navigation]
+other = "পোর্টফোলিও সেকশনসমূহ"
+
+[portfolio_section_label]
+other = "সেকশন"
+
+[portfolio_currently]
+other = "বর্তমানে"
+
+[portfolio_full_timeline]
+other = "সম্পূর্ণ কর্মজীবন"
+
+[portfolio_contributions]
+other = "প্রধান অবদানসমূহ"
+
+[portfolio_soft_skills]
+other = "সফট স্কিল"
+
+[portfolio_certifications]
+other = "সার্টিফিকেশনসমূহ"
+
+[portfolio_verified]
+other = "যাচাইকৃত সনদ"
+
+[portfolio_verified_on]
+other = "{{ .Issuer }}-এ যাচাইকৃত"
+
+[portfolio_authors]
+other = "লেখকবৃন্দ"
+
+[portfolio_abstract]
+other = "সারসংক্ষেপ"
+
+[portfolio_topics]
+other = "বিষয়সমূহ"
+
+[portfolio_paper_link]
+other = "গবেষণাপত্র লিংক"
+
+[portfolio_preview]
+other = "প্রিভিউ"
+
+[portfolio_previous_slide]
+other = "পূর্ববর্তী অর্জন"
+
+[portfolio_next_slide]
+other = "পরবর্তী অর্জন"
+
+[portfolio_slide_label]
+other = "স্লাইড {{ .Index }}: {{ .Title }}"
+
+[portfolio_select_slide]
+other = "অর্জন স্লাইড নির্বাচন করুন"
+
+[portfolio_expand_photo]
+other = "{{ .Title }} ছবি বড় করে দেখুন"
+
+[portfolio_close_dialog]
+other = "ডায়ালগ বন্ধ করুন"
+
+[portfolio_social_profiles]
+other = "সামাজিক প্রোফাইলসমূহ"
+
+[portfolio_filter_skills]
+other = "দক্ষতা ফিল্টার করুন"
+
+[portfolio_filter_projects]
+other = "প্রোজেক্ট ফিল্টার করুন"
+
+[portfolio_filter_publications]
+other = "প্রকাশনা ফিল্টার করুন"
+
+[portfolio_github]
+other = "GitHub"
+
+[portfolio_stars_label]
+other = "GitHub স্টার"
+
+[portfolio_website]
+other = "ওয়েবসাইট"
+
+[portfolio_view_post]
+other = "পোস্ট দেখুন"
+
+[portfolio_back_to_top]
+other = "উপরে যান"
+
+[portfolio_experience_highlights]
+other = "ইঞ্জিনিয়ারিং অভিজ্ঞতা"
+
+[portfolio_project_highlights]
+other = "প্রধান প্রোজেক্টসমূহ"
+
+[portfolio_cert_highlights]
+other = "যাচাইকৃত সনদসমূহ"
+
+[portfolio_pub_highlights]
+other = "গবেষণা প্রকাশনাসমূহ"
+
+[portfolio_skill_highlights]
+other = "কারিগরি দক্ষতা"
+
+[portfolio_highlights_label]
+other = "পোর্টফোলিও সারসংক্ষেপ"
+
+[portfolio_timeline_companies]
+other = "{{ .Count }}টি প্রতিষ্ঠান"
+
+[portfolio_positions_count]
+other = "{{ .Count }}টি পদবি"
+
+[portfolio_filter_status]
+other = "{{ .Filter }}-এর জন্য {{ .Count }}টি আইটেম দেখানো হচ্ছে"
