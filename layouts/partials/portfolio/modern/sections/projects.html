@@ -28,7 +28,9 @@
     {{- end -}}
     {{- $shotRes := false -}}
     {{- /* Local change: "image" is a file name in assets/images/projects/. Without
-           one, use the file named after the project, if it exists. */ -}}
+           one, use the file named after the project, if it exists. "image_alt"
+           describes the picture; "image_crop" is the part the card keeps
+           (Top, Center or Bottom; default Center). */ -}}
     {{- $thumb := false -}}
     {{- $name := .name -}}
     {{- with .image -}}
@@ -37,15 +39,17 @@
     {{- else -}}
       {{- $shotRes = resources.Get (printf "images/projects/%s.png" (urlize $name)) -}}
     {{- end -}}
+    {{- $alt := .image_alt | default "" -}}
+    {{- $crop := .image_crop | default "Center" -}}
     {{- with $shotRes -}}
-      {{- $thumb = .Fill "1080x360 Center" -}}
+      {{- $thumb = .Fill (printf "1080x360 %s" $crop) -}}
       {{- $shotRes = .Fit "1800x1800" -}}
     {{- end -}}
     {{- $contribs := .contributions | default .highlights -}}
   <article class="modern-card{{ if $projectURL }} interactive{{ end }}"{{ if $cats }} data-cats="{{ $cats }}"{{ end }}>
     {{- with $thumb }}
-    <button type="button" class="relative z-10 block w-full mb-4 overflow-hidden rounded-lg border border-border cursor-zoom-in" data-lightbox-src="{{ $shotRes.RelPermalink }}" data-lightbox-title="{{ $name }}" data-lightbox-caption="" aria-label="{{ i18n "portfolio_preview" }}: {{ $name }}">
-      <img class="block w-full h-auto" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">
+    <button type="button" class="relative z-10 block w-full mb-4 overflow-hidden rounded-lg border border-border cursor-zoom-in" data-lightbox-src="{{ $shotRes.RelPermalink }}" data-lightbox-title="{{ $name }}" data-lightbox-caption="" aria-label="{{ i18n "portfolio_preview" }}: {{ $name }}{{ with $alt }}. {{ . }}{{ end }}">
+      <img class="block w-full h-auto" src="{{ .RelPermalink }}" alt="{{ $alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">
     </button>
     {{- end }}
     <div class="project-top">

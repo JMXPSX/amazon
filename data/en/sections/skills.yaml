@@ -31,7 +31,7 @@ buttons:
 skills:
   - name: AI Automation
     categories: [ai]
-    summary: "Workflow Automation with n8n, Claude API, Google Sheets and Gmail — automatic checks on AI output, with human approval for anything unusual; Claude Code"
+    summary: "Workflow Automation and Chatbot Development with n8n, Claude API, HubSpot, Google Sheets and Gmail — automatic checks on AI output, with human approval for anything unusual; Claude Code"
 
   - name: Languages
     categories: [backend, frontend]

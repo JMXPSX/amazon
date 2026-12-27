@@ -96,12 +96,14 @@ every build, so adding a project is a new row, not a code change.
   can view*.
 - **Columns** (header row, any order): `published` (TRUE/FALSE), `order`,
   `name`, `role`, `timeline`, `summary`, `tags` (comma-separated), `url`,
-  `repo`, `logo`, `image`. Only `published` and `name` are required. Rows show when
+  `repo`, `logo`, `image`, `image_alt`, `image_crop`. Only `published` and `name` are required. Rows show when
   `published` is TRUE, sorted by `order`. `summary` accepts Markdown,
   including blank lines between paragraphs (Alt+Enter in the cell).
 - **Pictures:** put a PNG in `assets/images/projects/` named after the project,
   lowercase with dashes (`ai-invoice-and-receipt-processor.png`), or set the
   Sheet's `image` column to any file name in that folder. A 3:1 shape fits best.
+  Optional: `image_alt` describes the picture, and `image_crop` (`Top`, `Center`
+  or `Bottom`) picks the part a taller picture keeps on the card.
 - **Code:** `layouts/partials/helpers/sheet-projects.html` fetches and maps the
   rows; `layouts/partials/portfolio/modern/home.html` feeds them to the cards,
   the project count in About and the search index.
