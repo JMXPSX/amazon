@@ -7,18 +7,25 @@ section:
   showOnNavbar: true
 
 # "timeframe" is shown by layouts/partials/portfolio/modern/sections/certifications.html
+# "badge" is the small picture on the card; "image" is the full picture it opens.
 certifications:
   - name: AWS Certified AI Practitioner
     issuer: Amazon Web Services
     timeframe: Dec 2025 – Dec 2028
+    badge: images/certificates/aws-ai-practitioner-badge.png
+    image: images/certificates/aws-ai-practitioner.png
     url: "https://aws.amazon.com/certification/certified-ai-practitioner/"
 
   - name: AWS Certified Cloud Practitioner
     issuer: Amazon Web Services
     timeframe: Expired December 2026
+    badge: images/certificates/aws-cloud-practitioner-badge.png
+    image: images/certificates/aws-cloud-practitioner.png
     url: "https://aws.amazon.com/certification/certified-cloud-practitioner/"
 
   - name: "Oracle Certified Associate, Java SE 8 Programmer — Exam 1Z0-808, scored 76% against a 65% pass mark"
     issuer: Oracle
     timeframe: Jan 2020 · Does not expire
+    badge: images/certificates/oracle-java-se-8-badge.png
+    image: images/certificates/oracle-java-se-8.png
     url: "https://education.oracle.com"

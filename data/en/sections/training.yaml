@@ -7,7 +7,17 @@ section:
   weight: 9
   showOnNavbar: true
 
+# "certificates" adds clickable pictures to a card (files in assets/).
 degrees:
+  - name: AWS Academy Graduate — Cloud Foundations (20 hours)
+    icon: fa-cloud
+    timeframe: Oct 2022
+    certificates:
+      - image: images/certificates/aws-academy-cloud-foundations.jpg
+        title: "AWS Academy Graduate, Cloud Foundations certificate of completion"
+    institution:
+      name: AWS Academy
+
   - name: AWS training and cloud-computing workshops
     icon: fa-cloud
     timeframe: 2019
@@ -24,6 +34,11 @@ degrees:
   - name: "Computer Hardware Servicing and Consumer Electronics Servicing — hardware, network troubleshooting and electronics for Raspberry Pi and Arduino development."
     icon: fa-microchip
     timeframe: Nov 2016 – Jan 2017
+    certificates:
+      - image: images/certificates/xavier-computer-hardware-servicing.jpg
+        title: "Computer Hardware Servicing certificate of completion, Xavier Technical Training Center"
+      - image: images/certificates/xavier-consumer-electronics-servicing.jpg
+        title: "Consumer Electronics Servicing certificate of completion, Xavier Technical Training Center"
     institution:
       name: Xavier Technical Training Center
 
@@ -36,7 +51,10 @@ degrees:
 
   - name: "Mobile Software Development — co-developed a Java ME crowd-based delivery prototype for a logistics system."
     icon: fa-mobile-alt
-    timeframe: Oct – Dec 2013
+    timeframe: Sep – Dec 2013
+    certificates:
+      - image: images/certificates/up-itdc-mobile-development.jpg
+        title: "Mobile Application and Embedded Systems Development certificate of completion, UP ITDC"
     institution:
       name: University of the Philippines ITDC
       url: "https://itdc.up.edu.ph"
@@ -44,6 +62,9 @@ degrees:
   - name: "Java Software Course — built a five-person team desktop application for the TESDA Registry of Certified Workers division in Java, MySQL and Jasper Reports."
     icon: fa-coffee
     timeframe: Jan – Feb 2013
+    certificates:
+      - image: images/certificates/tesda-java-software-course.jpg
+        title: "Career Entry Course for Software Developer (Java) certificate of training, TESDA"
     institution:
       name: TESDA Taguig
       url: "https://www.tesda.gov.ph"

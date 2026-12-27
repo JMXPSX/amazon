@@ -1,5 +1,6 @@
 {{- /* Copy of the theme file. Local change: shows "timeframe" in place of the
-       "Verified" label, because the links are not credential pages. */ -}}
+       "Verified" label, because the links are not credential pages. Shows "badge" in place of the seal icon;
+       clicking it opens "image". */ -}}
 {{- $id := ._sectionID -}}
 {{ partial "portfolio/modern/section-header.html" (dict "id" $id "section" .section) }}
 {{- $items := ._certItems -}}
@@ -15,11 +16,22 @@
       {{- $verifiedLabel = i18n "portfolio_verified_on" (dict "Issuer" ._issuer) -}}
     {{- end -}}
   <article class="cert-card{{ if $hasURL }} interactive{{ end }}">
+    {{- $badge := false -}}
+    {{- with .badge }}{{ $badge = resources.Get . }}{{ if not $badge }}{{ warnf "certifications: badge %q not found in assets/" . }}{{ end }}{{ end -}}
+    {{- $full := $badge -}}
+    {{- with .image }}{{ with resources.Get . }}{{ $full = . }}{{ else }}{{ warnf "certifications: image %q not found in assets/" . }}{{ end }}{{ end -}}
+    {{- if $badge }}
+    {{- $thumb := $badge.Fit "192x192" }}
+    <button type="button" class="cert-pedestal relative z-10 cursor-zoom-in" style="padding:0.5rem" data-lightbox-gallery="certifications" data-lightbox-src="{{ $full.RelPermalink }}" data-lightbox-title="{{ .name }}" data-lightbox-caption="{{ ._issuer }}" aria-label="{{ i18n "portfolio_preview" }}: {{ .name }}">
+      <img class="block w-full h-auto" src="{{ $thumb.RelPermalink }}" alt="" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy">
+    </button>
+    {{- else }}
     <div class="cert-pedestal" aria-hidden="true">
       <div class="cert-seal">
         {{ partial "components/icon.html" (dict "name" "award" "class" "size-6") }}
       </div>
     </div>
+    {{- end }}
     <div class="cert-body">
       <div class="cert-top">
         {{- with ._issuer }}<span class="cert-issuer">{{ . }}</span>{{ else }}<span></span>{{ end -}}

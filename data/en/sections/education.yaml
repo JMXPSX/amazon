@@ -13,6 +13,9 @@ degrees:
   - name: Bachelor of Science in Computer Science
     icon: fa-graduation-cap
     timeframe: 2005
+    certificates:
+      - image: images/certificates/ama-computer-science-degree.jpg
+        title: "Bachelor of Science in Computer Science diploma, AMA Computer College"
     institution:
       name: AMA Computer College, Iloilo City, Philippines
       url: "https://www.amaes.edu.ph"

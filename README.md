@@ -86,6 +86,11 @@ Skills and Projects have filter buttons, set by `buttons:` in their YAML files.
 A skill matches through its `categories`, a project through its Sheet `tags`.
 Project buttons that match no published project are hidden.
 
+Certificate pictures go in `assets/images/certificates/`. Certifications use
+`badge` (small picture) and `image` (full picture); Education and Training
+entries take a `certificates` list of `image` and `title`. The original scans in
+`assets/images/certs/` are ignored by Git because some show private details.
+
 ## Projects from Google Sheets
 
 The project cards are read from the **Portfolio Projects** Google Sheet on
@@ -149,14 +154,15 @@ Everything else lives in this project and overrides the theme:
 | File | Why |
 | --- | --- |
 | `layouts/partials/portfolio/modern/home.html` | Copy of the theme file; reads projects from the Google Sheet, hides empty filters, and adds the hero headline and contact button |
-| `layouts/partials/portfolio/modern/sections/certifications.html` | Copy of the theme file; shows dates instead of "Verified" |
+| `layouts/partials/portfolio/modern/sections/certifications.html` | Copy of the theme file; shows dates instead of "Verified", and badge pictures |
+| `layouts/partials/portfolio/modern/sections/education.html` | Copy of the theme file; shows certificate pictures on the Education and Training cards |
 | `layouts/partials/portfolio/modern/sections/projects.html` | Copy of the theme file; shows project pictures and multi-paragraph summaries on the cards |
 | `layouts/partials/sections/cards.html` | Cards for the Services and How I work sections |
 | `layouts/404.html` | Modern 404 page; the theme's needs the classic Bootstrap bundle |
 | `i18n/en.yaml` | Labels of the highlight strip in About |
 
 When updating the theme, replace the folder, redo the `hugo.yaml` change, and
-compare the three copied files with their new theme versions.
+compare the four copied files with their new theme versions.
 
 Layout options (section menu style, hero style, search) are in `config.yaml`
 under `params.features.portfolio.modern`.

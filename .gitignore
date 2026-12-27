@@ -18,3 +18,5 @@
 
 # Written by Hugo for editors when it bundles JavaScript.
 /assets/jsconfig.json
+# Original certificate scans; some show private details
+/assets/images/certs/
