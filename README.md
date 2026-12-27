@@ -102,8 +102,11 @@ every build, so adding a project is a new row, not a code change.
 - **Pictures:** put a PNG in `assets/images/projects/` named after the project,
   lowercase with dashes (`ai-invoice-and-receipt-processor.png`), or set the
   Sheet's `image` column to any file name in that folder. A 3:1 shape fits best.
-  Optional: `image_alt` describes the picture, and `image_crop` (`Top`, `Center`
-  or `Bottom`) picks the part a taller picture keeps on the card.
+  Optional: `image_alt` describes the picture, and `image_crop` (`Top`, `Center`,
+  `Bottom`, `Left` or `Right`) picks the part a taller picture keeps on the card.
+  For several pictures, list the file names in `image` separated by commas: the
+  first is the card picture, the rest are small previews under it. Separate
+  their `image_alt` texts with `|` and their `image_crop` values with commas.
 - **Code:** `layouts/partials/helpers/sheet-projects.html` fetches and maps the
   rows; `layouts/partials/portfolio/modern/home.html` feeds them to the cards,
   the project count in About and the search index.

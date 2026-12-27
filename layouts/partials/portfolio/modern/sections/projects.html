@@ -26,31 +26,50 @@
     {{- with .logo -}}
       {{- $logoRes = resources.Get . -}}
     {{- end -}}
-    {{- $shotRes := false -}}
-    {{- /* Local change: "image" is a file name in assets/images/projects/. Without
-           one, use the file named after the project, if it exists. "image_alt"
-           describes the picture; "image_crop" is the part the card keeps
-           (Top, Center or Bottom; default Center). */ -}}
-    {{- $thumb := false -}}
+    {{- /* Local change: "image" is one or more file names in
+           assets/images/projects/, separated by commas. The first is the card
+           picture; the rest are small previews under it. Without one, use the
+           file named after the project, if it exists. "image_alt" describes each
+           picture, separated by "|"; "image_crop" is the part each preview keeps
+           (Top, Center, Bottom, Left or Right; default Center), separated by commas. */ -}}
     {{- $name := .name -}}
-    {{- with .image -}}
-      {{- $shotRes = resources.Get (printf "images/projects/%s" .) -}}
-      {{- if not $shotRes }}{{ warnf "projects: image %q not found in assets/images/projects/" . }}{{ end -}}
-    {{- else -}}
-      {{- $shotRes = resources.Get (printf "images/projects/%s.png" (urlize $name)) -}}
+    {{- $alts := split (.image_alt | default "") "|" -}}
+    {{- $crops := split (.image_crop | default "") "," -}}
+    {{- $shots := slice -}}
+    {{- $files := slice -}}
+    {{- range split (.image | default "") "," -}}
+      {{- with trim . " " }}{{ $files = $files | append . }}{{ end -}}
     {{- end -}}
-    {{- $alt := .image_alt | default "" -}}
-    {{- $crop := .image_crop | default "Center" -}}
-    {{- with $shotRes -}}
-      {{- $thumb = .Fill (printf "1080x360 %s" $crop) -}}
-      {{- $shotRes = .Fit "1800x1800" -}}
+    {{- $named := gt (len $files) 0 -}}
+    {{- if not $named }}{{ $files = slice (printf "%s.png" (urlize $name)) }}{{ end -}}
+    {{- range $i, $file := $files -}}
+      {{- with resources.Get (printf "images/projects/%s" $file) -}}
+        {{- $alt := "" -}}
+        {{- if lt $i (len $alts) }}{{ $alt = trim (index $alts $i) " " }}{{ end -}}
+        {{- $crop := "" -}}
+        {{- if lt $i (len $crops) }}{{ $crop = trim (index $crops $i) " " }}{{ end -}}
+        {{- $size := cond (eq (len $shots) 0) "1080x360" "540x240" -}}
+        {{- $shots = $shots | append (dict
+          "thumb" (.Fill (printf "%s %s" $size ($crop | default "Center")))
+          "full" (.Fit "1800x1800")
+          "alt" $alt
+        ) -}}
+      {{- else -}}{{- if $named }}{{ warnf "projects: image %q not found in assets/images/projects/" $file }}{{ end -}}{{- end -}}
     {{- end -}}
+    {{- $multi := gt (len $shots) 1 -}}
+    {{- $gallery := printf "project-%s" (urlize $name) -}}
     {{- $contribs := .contributions | default .highlights -}}
   <article class="modern-card{{ if $projectURL }} interactive{{ end }}"{{ if $cats }} data-cats="{{ $cats }}"{{ end }}>
-    {{- with $thumb }}
-    <button type="button" class="relative z-10 block w-full mb-4 overflow-hidden rounded-lg border border-border cursor-zoom-in" data-lightbox-src="{{ $shotRes.RelPermalink }}" data-lightbox-title="{{ $name }}" data-lightbox-caption="" aria-label="{{ i18n "portfolio_preview" }}: {{ $name }}{{ with $alt }}. {{ . }}{{ end }}">
-      <img class="block w-full h-auto" src="{{ .RelPermalink }}" alt="{{ $alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">
+    {{- range $i, $shot := $shots }}
+    {{- if eq $i 1 }}
+    <div class="grid grid-cols-2 gap-2 mb-4">
+    {{- end }}
+    <button type="button" class="relative z-10 block w-full {{ if eq $i 0 }}{{ cond $multi "mb-2" "mb-4" }} {{ end }}overflow-hidden rounded-lg border border-border cursor-zoom-in"{{ if $multi }} data-lightbox-gallery="{{ $gallery }}"{{ end }} data-lightbox-src="{{ $shot.full.RelPermalink }}" data-lightbox-title="{{ $name }}" data-lightbox-caption="{{ if $multi }}{{ $shot.alt }}{{ end }}" aria-label="{{ i18n "portfolio_preview" }}: {{ $name }}{{ with $shot.alt }}. {{ . }}{{ end }}">
+      <img class="block w-full h-auto" src="{{ $shot.thumb.RelPermalink }}" alt="{{ $shot.alt }}" width="{{ $shot.thumb.Width }}" height="{{ $shot.thumb.Height }}" loading="lazy">
     </button>
+    {{- end }}
+    {{- if $multi }}
+    </div>
     {{- end }}
     <div class="project-top">
       <div class="project-brand">
