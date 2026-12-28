@@ -1,0 +1,190 @@
+%% CV offered as the "Download resume" button on the portfolio site.
+%% Build: lualatex John_Michael_Go_CV.tex (twice), then copy the PDF to static/.
+
+\documentclass[11pt,letterpaper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% Force the name and section headings to render in moderncv blue (color1).
+% Default banking leaves them black: moderncvstylebanking.sty's \colorlet
+% copies (not aliases) the pre-scheme accent colour, so the name colours are
+% frozen before \moderncvcolor runs. Re-let them after. \namefont is the hook
+% every name-style macro routes through, so this also works on moderncv 2.3.1
+% (Debian/Ubuntu apt), which has no \firstnamestyle/\lastnamestyle at all.
+\renewcommand*{\namefont}{\fontsize{34}{36}\bfseries\upshape}
+\colorlet{firstnamecolor}{color1}
+\colorlet{lastnamecolor}{color1}
+\colorlet{namecolor}{color1}
+\renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
+
+\usepackage[utf8]{inputenc}
+% moderncv loads hyperref itself in an \AtEndPreamble hook, so \hypersetup
+% must go in an \AtEndPreamble of our own: on moderncv < 2.4 a top-level
+% \usepackage{hyperref} clashes with the class's own
+% \RequirePackage[unicode]{hyperref}. From 2.4.0 the class passes its options
+% through \PassOptionsToPackage instead, which is what removes that clash.
+\AtEndPreamble{\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={John Michael Go - CV},
+    % Keep pdfpagemode=UseNone: this block runs after moderncv's own
+    % \AtEndPreamble (moderncv.cls sets pdfpagemode there), so a FullScreen
+    % value here would win and open every CV in fullscreen presentation mode.
+    pdfpagemode=UseNone,
+}}
+\usepackage[scale=0.88]{geometry}
+\usepackage{import}
+\usepackage{needspace}
+
+% personal data
+\name{John Michael}{Go}
+\address{Chicago, IL, USA}{}{}
+\phone[mobile]{781-226-9971}
+\email{jmxpsx@yahoo.com}
+\extrainfo{\href{https://linkedin.com/in/john-michael-c-go}{linkedin.com/in/john-michael-c-go}, \href{https://github.com/JMXPSX}{github.com/JMXPSX}, \href{https://www.jmxpsx.online}{jmxpsx.online}}
+
+\begin{document}
+
+\makecvtitle
+
+% ============================================================
+%     PROFILE STATEMENT
+% ============================================================
+
+\vspace{6pt}
+\small{Senior software engineer with 13+ years building and supporting enterprise and SaaS systems for banking, payments, insurance, telecom and logistics clients. Designs REST APIs and microservices end to end in Java 17 and Spring Boot, and ships production Node.js, TypeScript and React on a multi-tenant SaaS platform deployed to A\kern0pt WS. Delivers applied GenAI on A\kern0pt WS: a Bedrock and Anthropic Claude retrieval-augmented service and a Textract document pipeline that removed manual data entry. Delivered for National Australia Bank, Macquarie Group and EQUENS Worldline at Accenture, and for NTT DOCOMO and NHK at Fujitsu. Also builds AI automations with n8n, Make, Zapier and the Claude API, with code checks and human approval built in.}
+
+% ============================================================
+%     CORE COMPETENCIES
+% ============================================================
+
+\section{Core Competencies}
+\vspace{1pt}
+\begin{itemize}
+
+\item \textbf{Backend and APIs}: Java 17 / 11 / 8, Spring Boot, Spring Security, Spring Cloud Gateway, Hibernate / JPA, Node.js, TypeScript; REST and microservice design, OpenAPI, OAuth2, JWT, webhooks with signature validation and idempotency.
+
+\item \textbf{Frontend}: React, Redux, TypeScript, JavaScript (ES6+), HTML5, CSS3.
+
+\item \textbf{Cloud and Applied GenAI}: A\kern0pt WS (EC2, ECS, ECR, Lambda, S3, RDS, API Gateway, IAM, VPC, CloudWatch, SQS, SNS); A\kern0pt WS Bedrock with Anthropic Claude (RAG, multi-modal inference, prompt engineering); A\kern0pt WS Textract with confidence scoring and human-in-the-loop review.
+
+\item \textbf{AI Automation} (personal projects): n8n, Make, Zapier, GoHighLevel, Vapi voice agents, Claude API, HubSpot, Gmail and Google Sheets integrations; rule-based output checks and human approval steps.
+
+\item \textbf{Data and Performance}: Oracle SQL and PL/SQL, MySQL, PostgreSQL; schema and index design, execution plans, query tuning, N+1 remediation, JVM memory and garbage-collection tuning.
+
+\item \textbf{Delivery and Quality}: Docker, Jenkins, GitLab CI, Maven, Terraform, Linux / RHEL; JUnit, Mockito, Selenium, Cucumber; Agile / Scrum, code review, mentoring; AI-assisted development with Claude Code behind human review gates.
+
+\end{itemize}
+
+% ============================================================
+%     PROFESSIONAL EXPERIENCE
+% ============================================================
+
+
+\needspace{12\baselineskip}
+\section{Professional Experience}
+\vspace{3pt}
+\begin{itemize}
+
+\item{\cventry{Jan 2025 - Present}{Software Development Engineer III}{Solutions Resource}{Seattle, WA, USA (Remote)}{}{\vspace{1pt}
+Bountiply, a multi-tenant SaaS platform.
+\begin{itemize}
+    \item Designs and builds REST services and microservices in Java 17 and Spring Boot behind a Spring Cloud Gateway: service boundaries, API contracts, versioning and OpenAPI documentation for a platform serving multiple merchant tenants with isolated data.
+    \item Builds, ships and supports production backend services in Node.js and TypeScript, and the React, Redux and TypeScript front end used daily by non-technical reviewers.
+    \item Integrated the PayPal Payments API with OAuth2, webhook signature validation, idempotency keys and audit logging, so replayed or out-of-order callbacks cannot double-charge a customer.
+    \item Built a generative-AI appraisal service on A\kern0pt WS Bedrock with Anthropic Claude (RAG, multi-modal inference, prompt engineering), taken from problem statement through stakeholder demo into a deployed customer-facing service.
+    \item Built an A\kern0pt WS Textract ingestion pipeline for receipts and invoices with field-level confidence scoring, routing only low-confidence values to a React review UI and removing manual data entry.
+    \item Built a full-stack support portal (React over Spring Boot) on the Zendesk REST API and webhooks with email and SMS notifications.
+    \item Tunes JVM and SQL performance using CloudWatch metrics and execution plans, removing N+1 queries as data volume and tenant count grew.
+    \item Owns Maven, Jenkins and GitLab CI pipelines deploying containerized services to A\kern0pt WS ECR and ECS across Dev, Staging and Production; leads pull-request review and mentors developers.
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{Dec 2020 - Jan 2025}{Application System Engineer / Consultant}{Fujitsu WeServ (WeServ Systems International Inc.)}{Tokyo, Japan (Philippines Global Delivery Center)}{}{\vspace{1pt}
+\begin{itemize}
+    \item Diagnosed and resolved production incidents on NHK's mission-critical digital-TV broadcast platform through log, process and resource analysis on Linux / RHEL.
+    \item Vetted code and kernel-level changes across RHEL 8.2 to 8.10 upgrades before release.
+    \item Built a scheduled GUI regression-testing tool in ReactJS with UWSC automation and screenshot capture, standardizing release verification.
+    \item Co-led and mentored junior developers for NTT DOCOMO (Aug 2021 - Jan 2025; Java, Oracle SQL), automating ANL regression scripts across Japan and offshore teams.
+    \item Sony Bank FBaaS core digital banking (Dec 2020 - May 2021): PTS process documentation, test and build preparation and design-review support on a React, Redux and TypeScript stack.
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{Nov 2015 - Mar 2020}{Senior Software Engineer, Financial Services}{Accenture}{Mandaluyong City, Philippines}{}{\vspace{1pt}
+\begin{itemize}
+    \item Delivered system-integration programs for National Australia Bank, Macquarie Group, Discovery and EQUENS Worldline, building enterprise Java and Spring applications to banking security, audit and release standards.
+    \item Recovered undocumented business rules from stored procedures and batch jobs and re-expressed them as maintainable Java services over Oracle.
+    \item Diagnosed and fixed production defects, reporting daily to onshore architects across time zones in JIRA-tracked Agile delivery.
+    \item Built automated regression suites in Selenium WebDriver, Cucumber and JUnit, and REST API tests in Postman and SOAP UI.
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{Dec 2012 - Jun 2015}{Full Stack Developer}{Solutions Resource}{Quezon City, Philippines}{}{\vspace{1pt}
+\begin{itemize}
+    \item Developed the Ernest Logistics management system across all layers (JSP, jQuery, Struts2, Spring, Hibernate, MySQL), digitizing manual freight workflows.
+    \item Built order entry, approval and tracking modules and Pentaho / Jasper operational reporting; ran on-site UAT and user training.
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     PROJECTS
+% ============================================================
+
+\enlargethispage{3\baselineskip}
+\section{Projects}
+\vspace{1pt}
+{\small AI automation projects are personal builds tested with sample data; details at \href{https://toha-jmxpsx.netlify.app/\#projects}{toha-jmxpsx.netlify.app}.}
+\begin{itemize}
+\item {\textbf{AI Invoice and Receipt Processor} (n8n, Claude API, Gmail, Google Sheets): Claude extracts the details; code checks math, duplicates, vendors, spending limits and bank details. Read all 7 test documents correctly, approved 3 and flagged 4 for review.}
+\item {\textbf{AI Sales Assistant for Marketplace Messages} (n8n, Claude API, Google Sheets): drafts replies from store inventory and policies, with automatic checks and human approval before sending.}
+\item {\textbf{AI Missed-Call Assistant} (Vapi, n8n, Claude API): voice agent that answers from store prices and policies and takes messages; code checks each call summary and routes doubtful calls to a person.}
+\item {\textbf{Lead Triage and Follow-Up} (Make, Zapier, HubSpot, Claude API): a Make scenario labels new leads and drafts replies; a separate Zap logs contacts and sends a reminder when nobody follows up.}
+\item {\textbf{Furniture Showroom Funnel} (GoHighLevel): landing page, request form, booking calendar and pipeline that moves a deal automatically when the customer books.}
+\item {\textbf{Serverless Document Extraction Pipeline} (\href{https://github.com/JMXPSX}{github.com/JMXPSX}): event-driven A\kern0pt WS pipeline in Terraform. S3 and EventBridge trigger a Step Functions workflow running Textract extraction through Python Lambdas, with confidence-based routing to a human-review queue, least-privilege IAM and CloudWatch alarms.}
+\end{itemize}
+
+% ============================================================
+%     CERTIFICATIONS
+% ============================================================
+
+\section{Certifications}
+\vspace{1pt}
+\begin{itemize}
+\item {A\kern0pt WS Certified AI Practitioner, Amazon Web Services (Dec 2025 - Dec 2028)}
+\item {A\kern0pt WS Certified Cloud Practitioner, Amazon Web Services (Dec 2023 - Dec 2026)}
+\item {Oracle Certified Associate, Java SE 8 Programmer, Oracle (Jan 2020)}
+\item {A\kern0pt WS Academy Graduate, Cloud Foundations, 20 hours (Oct 2022)}
+\end{itemize}
+
+% ============================================================
+%     EDUCATION
+% ============================================================
+
+\section{Education}
+\vspace{1pt}
+\begin{itemize}
+\item{\cventry{1998 - 2005}{Bachelor of Science in Computer Science}{AMA Computer College}{Iloilo City, Philippines}{}{\vspace{1pt}
+Best in Program, April 2005 graduating class.
+}}
+\end{itemize}
+
+% ============================================================
+%     LANGUAGES
+% ============================================================
+
+\section{Languages}
+\vspace{1pt}
+\begin{itemize}
+\item {English (fluent), Filipino (native), Japanese (basic).}
+\end{itemize}
+
+\end{document}

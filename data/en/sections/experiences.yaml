@@ -18,7 +18,7 @@ experiences:
       overview: "Since establishment in 2001, Solutions Resource has served an array of organizations globally. Our secret to success – having a team that is driven to innovate and empowered to be agile."
     positions:
       - designation: Software Development Engineer III — Bountiply, a multi-tenant SaaS platform
-        start: Jan. 2023
+        start: Jan. 2025
         # don't provide end date if you are currently working there. It will be replaced by "Present"
         responsibilities:
           - "Designs and builds RESTful web services and microservices in Java 17 and Spring Boot with Spring Data, JPA and Hibernate behind a Spring Cloud Gateway — defining service boundaries, API contracts and versioning, and the OpenAPI documentation front-end and partner teams build against, for a platform serving multiple merchant tenants with isolated data and configuration."

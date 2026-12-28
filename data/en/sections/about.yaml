@@ -14,11 +14,11 @@ company:
   name: Solutions Resource
   url: "https://www.solutionsresource.com"
 
-# your resume. The PDF lives in "static/"; to update it, replace that file and
+# your resume. The PDF in "static/" is built from "resume/"; replace that file and
 # keep the name. netlify.toml makes browsers download it instead of opening it.
 resourceLinks:
   - title: "Download resume"
-    url: "/John_Michael_Go_Resume.pdf"
+    url: "/John_Michael_Go_CV.pdf"
 
 # a summary about you
 summary: "Software engineer with 13 years building, shipping and supporting enterprise and SaaS systems for financial services, payments, insurance, logistics and broadcasting clients across four countries. I design and ship REST APIs and microservices end to end — service boundaries, API contracts, the relational data models behind them and the CI/CD pipelines that deploy them — in Java 17 and Spring Boot, and currently in production Node.js and TypeScript on the same multi-tenant platform. I deliver applied GenAI on AWS: Bedrock retrieval-augmented services and a Textract document pipeline that removed manual data entry. Nine of those years were inside global delivery organizations, reporting daily to onshore teams across time zones. I tune what I ship, mentor who I work with, and own production support for both.\n\nI also build AI automations with n8n and the Claude API: a sales assistant for marketplace messages, a lead research and reply assistant, and an invoice and receipt processor. Each one checks the AI's work in code and sends anything unusual to a person. These are my own projects, tested with sample data."

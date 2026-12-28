@@ -34,7 +34,7 @@ HUGO_ENABLEGITINFO = "true"
 
 # Download the resume instead of opening it in the browser.
 [[headers]]
-for = "/John_Michael_Go_Resume.pdf"
+for = "/John_Michael_Go_CV.pdf"
 
 [headers.values]
-Content-Disposition = 'attachment; filename="John_Michael_Go_Resume.pdf"'
+Content-Disposition = 'attachment; filename="John_Michael_Go_CV.pdf"'
