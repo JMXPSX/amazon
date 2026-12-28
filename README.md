@@ -88,7 +88,9 @@ Project buttons that match no published project are hidden.
 
 Certificate pictures go in `assets/images/certificates/`. Certifications use
 `badge` (small picture) and `image` (full picture); Education and Training
-entries take a `certificates` list of `image` and `title`. The original scans in
+entries take a `certificates` list of `image` and `title`, or a `logo`
+from `assets/images/training-logos/` when there is no certificate. The logos come
+from [Devicon](https://github.com/devicons/devicon) and belong to their owners. The original scans in
 `assets/images/certs/` are ignored by Git because some show private details.
 
 ## Projects from Google Sheets

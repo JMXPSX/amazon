@@ -1,5 +1,6 @@
 {{- /* Copy of the theme file. Local change: "certificates" (a list of image and
-       title) shows clickable certificate pictures on the card. */ -}}
+       title) shows clickable certificate pictures on the card;
+       "logo" is a technology logo shown when there are none. */ -}}
 {{- $id := ._sectionID -}}
 {{ partial "portfolio/modern/section-header.html" (dict "id" $id "section" .section) }}
 {{- $degreesWithDetails := slice -}}
@@ -33,7 +34,7 @@
       </div>
     </div>
     {{- with $deg.certificates }}
-    <div class="flex flex-wrap gap-2">
+    <div class="flex flex-wrap gap-2" style="margin-top:auto">
       {{- range . }}
         {{- $title := .title }}
         {{- with resources.Get .image }}
@@ -45,7 +46,11 @@
         {{- else }}{{ warnf "education: certificate image %q not found in assets/" .image }}{{ end }}
       {{- end }}
     </div>
-    {{- end }}
+    {{- else }}{{ with $deg.logo }}
+    {{- with resources.Get . }}
+    <div class="grid place-items-center rounded-lg border border-border" style="margin-top:auto;width:8rem;height:6rem;background:#f4f4f5"><img src="{{ .RelPermalink }}" alt="" width="56" height="56" loading="lazy"></div>
+    {{- else }}{{ warnf "education: logo %q not found in assets/" . }}{{ end }}
+    {{- end }}{{ end }}
     <div class="edu-footer">
       <p class="edu-meta">
         {{- with $deg.timeframe }}{{ . }}{{ end -}}

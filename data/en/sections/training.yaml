@@ -8,6 +8,7 @@ section:
   showOnNavbar: true
 
 # "certificates" adds clickable pictures to a card (files in assets/).
+# "logo" is the technology logo shown when there is no certificate picture.
 degrees:
   - name: AWS Academy Graduate — Cloud Foundations (20 hours)
     icon: fa-cloud
@@ -21,12 +22,14 @@ degrees:
   - name: AWS training and cloud-computing workshops
     icon: fa-cloud
     timeframe: 2019
+    logo: images/training-logos/aws.svg
     institution:
       name: Amazon Web Services
 
   - name: "Selenium Training — automating functional testing with Selenium and Cucumber."
     icon: fa-vial
     timeframe: Oct 2017
+    logo: images/training-logos/selenium.svg
     institution:
       name: Accenture
       url: "https://www.accenture.com"
@@ -45,6 +48,7 @@ degrees:
   - name: "Java Code Analysis and Performance Tuning — application response time, high-volume reliability and low-latency behavior."
     icon: fa-tachometer-alt
     timeframe: Nov 2015
+    logo: images/training-logos/java.svg
     institution:
       name: Accenture
       url: "https://www.accenture.com"
@@ -72,5 +76,6 @@ degrees:
   - name: Visual Basic 6 Course
     icon: fa-code
     timeframe: Apr 2003
+    logo: images/training-logos/visual-basic.svg
     institution:
       name: Informatics
