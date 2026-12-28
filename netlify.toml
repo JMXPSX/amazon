@@ -31,3 +31,10 @@ command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
 
 [context.next.environment]
 HUGO_ENABLEGITINFO = "true"
+
+# Download the resume instead of opening it in the browser.
+[[headers]]
+for = "/John_Michael_Go_Resume.pdf"
+
+[headers.values]
+Content-Disposition = 'attachment; filename="John_Michael_Go_Resume.pdf"'
