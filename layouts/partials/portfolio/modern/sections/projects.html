@@ -1,6 +1,6 @@
 {{- /* Copy of the theme file. Local change: shows the project picture on the card;
        clicking it opens the full-size version. The summary can hold several
-       paragraphs. */ -}}
+       paragraphs. "timeline" is not shown. */ -}}
 {{- $id := ._sectionID -}}
 {{- $hasFilter := and (ne .section.filter false) .buttons -}}
 {{- $filterCfg := dict -}}
@@ -94,13 +94,7 @@
             {{ .name }}
             {{- end -}}
           </h3>
-          {{- if or .role .timeline -}}
-          <p class="project-meta">
-            {{- with .role }}{{ . }}{{ end -}}
-            {{- if and .role .timeline }} &middot; {{ end -}}
-            {{- with .timeline }}<span class="mono">{{ . }}</span>{{ end -}}
-          </p>
-          {{- end -}}
+          {{- with .role }}<p class="project-meta">{{ . }}</p>{{ end -}}
         </div>
       </div>
       {{- with .stars -}}

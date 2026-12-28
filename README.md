@@ -156,7 +156,7 @@ Everything else lives in this project and overrides the theme:
 | File | Why |
 | --- | --- |
 | `layouts/partials/portfolio/modern/home.html` | Copy of the theme file; reads projects from the Google Sheet, hides empty filters, and adds the hero headline and contact button |
-| `layouts/partials/portfolio/modern/sections/certifications.html` | Copy of the theme file; shows dates instead of "Verified", and badge pictures |
+| `layouts/partials/portfolio/modern/sections/certifications.html` | Copy of the theme file; shows an optional `status` instead of "Verified", and badge pictures |
 | `layouts/partials/portfolio/modern/sections/education.html` | Copy of the theme file; shows certificate pictures on the Education and Training cards |
 | `layouts/partials/portfolio/modern/sections/projects.html` | Copy of the theme file; shows project pictures and multi-paragraph summaries on the cards |
 | `layouts/partials/sections/cards.html` | Cards for the Services and How I work sections |

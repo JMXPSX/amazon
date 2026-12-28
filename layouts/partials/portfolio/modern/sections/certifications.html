@@ -1,4 +1,4 @@
-{{- /* Copy of the theme file. Local change: shows "timeframe" in place of the
+{{- /* Copy of the theme file. Local change: shows the optional "status" in place of the
        "Verified" label, because the links are not credential pages. Shows "badge" in place of the seal icon;
        clicking it opens "image". */ -}}
 {{- $id := ._sectionID -}}
@@ -11,10 +11,6 @@
 <div class="cert-grid">
   {{- range $items -}}
     {{- $hasURL := ne (.url | default "") "" -}}
-    {{- $verifiedLabel := i18n "portfolio_verified" -}}
-    {{- if ._issuer -}}
-      {{- $verifiedLabel = i18n "portfolio_verified_on" (dict "Issuer" ._issuer) -}}
-    {{- end -}}
   <article class="cert-card{{ if $hasURL }} interactive{{ end }}">
     {{- $badge := false -}}
     {{- with .badge }}{{ $badge = resources.Get . }}{{ if not $badge }}{{ warnf "certifications: badge %q not found in assets/" . }}{{ end }}{{ end -}}
@@ -44,10 +40,12 @@
         {{ .name }}
         {{- end -}}
       </h3>
+      {{- with .status }}
       <span class="cert-status">
         {{ partial "components/icon.html" (dict "name" "shield" "class" "size-3.5") }}
-        {{ .timeframe | default $verifiedLabel }}
+        {{ . }}
       </span>
+      {{- end }}
     </div>
   </article>
   {{- end -}}
