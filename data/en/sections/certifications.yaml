@@ -17,7 +17,6 @@ certifications:
 
   - name: AWS Certified Cloud Practitioner
     issuer: Amazon Web Services
-    status: Expired
     badge: images/certificates/aws-cloud-practitioner-badge.png
     image: images/certificates/aws-cloud-practitioner.png
     url: "https://aws.amazon.com/certification/certified-cloud-practitioner/"
